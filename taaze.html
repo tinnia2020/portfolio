@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TAAZE collection experience redesign, using surveys, usability testing, interviews, and prototype validation to improve book collection and personal bookshelf workflows.">
+  <meta name="theme-color" content="#f9f9f7">
+  <title>TAAZE Collection Redesign — Tina Yu</title>
+  <link rel="stylesheet" href="editorial.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="editorial-version editorial-case">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Tina Yu home"><span class="logo-dot">✳</span><span>TINA YU<span class="wordmark-period">.</span></span></a>
+      <span class="header-role">PRODUCT DESIGNER<br>TAIPEI, TAIWAN</span>
+      <nav class="top-nav" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+    <nav class="language-switch" aria-label="Language selection"><span class="language-option language-current" aria-current="true" lang="en">EN</span><a class="language-option" href="zh/taaze.html" data-language-link="" hreflang="zh-Hant" lang="zh-Hant" aria-label="Switch to Traditional Chinese">中文</a></nav></div>
+  </header>
+  <main class="shell case-main" id="main">
+    <div class="case-breadcrumb"><a href="index.html#work">← BACK TO WORK</a><span>CASE FILE</span></div>
+    <div class="case-label">03 / UX RESEARCH</div>
+    <div class="case-heading">
+      <h1>TAAZE<br>Collection Redesign</h1>
+      <p>Starting from real book-collection scenarios, this project uses user research, usability testing, and prototype validation to improve the experience of saving books and managing a personal bookshelf.</p>
+    </div>
+    <div class="case-cover">
+      <button type="button" class="zoomable" aria-label="Enlarge the TAAZE collection redesign overview"><img src="assets/taaze-cover.webp" width="2800" height="1382" alt="Overview of the TAAZE collection experience redesign"></button>
+      <div class="cover-caption"><span>TAAZE / COLLECTION EXPERIENCE</span><span>CLICK TO ENLARGE ↗</span></div>
+    </div>
+    <dl class="case-meta">
+      <div><dt>PROJECT · 2024</dt><dd>Collaborative UI/UX side project</dd></div>
+      <div><dt>RESEARCH</dt><dd>105 survey responses, two usability testing rounds</dd></div>
+      <div><dt>PROTOTYPE OUTCOME</dt><dd>SUS 29 → 89</dd></div>
+    </dl>
+
+    <section class="case-section">
+      <h2>The challenge: Where do saved books go?</h2>
+      <p>TAAZE's personal bookshelf combines book collecting and social features, allowing users to classify books, write reviews, and follow others. Early in the project, we observed that the connection between saving a book and finding it on the bookshelf was unclear.</p>
+      <p>We mapped the feature structure of the book detail page and personal bookshelf, identified overlapping save and temporary-list functions and navigation problems, then used research to validate the design direction.</p>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the original bookshelf information architecture"><img src="assets/taaze-architecture.webp" width="2800" height="1545" alt="Original information architecture of the book detail page and personal bookshelf with overlapping features" loading="lazy"></button><figcaption>Mapping the existing architecture, following save and temporary-list actions from the book detail page to the personal bookshelf.</figcaption></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>User research: Understanding why collection features were hard to use</h2>
+      <p>We collected 105 valid survey responses from participants aged 18–40 to understand their reading and browsing habits and awareness of the collection and personal bookshelf features.</p>
+      <div class="research-metrics" aria-label="Key survey findings">
+        <div class="research-metric"><strong>105<small> responses</small></strong><span>Valid survey responses</span></div>
+        <div class="research-metric highlight"><strong>82%</strong><span>Were unaware of the personal bookshelf</span></div>
+        <div class="research-metric"><strong>53%</strong><span>Had never used the TAAZE collection feature</span></div>
+      </div>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the initial TAAZE survey results"><img src="assets/taaze-survey.webp" width="2800" height="1045" alt="Of 105 respondents, 78% used the desktop website, 53% had never used the collection feature, and 82% were unaware of the personal bookshelf" loading="lazy"></button><figcaption>The initial survey findings informed further research into saving books and navigating the personal bookshelf.</figcaption></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Usability testing: Identifying issues through observed behavior</h2>
+      <p>We recruited seven existing TAAZE users and conducted remote usability testing via Google Meet, observing how they completed scenario-based tasks on the existing website.</p>
+      <div class="case-detail-grid">
+        <article class="detail-card"><span class="detail-number">01 / TASK</span><h3>Task-based testing</h3><p>Participants followed task instructions to save and categorize books, find saved books, view reviews, and follow other users.</p></article>
+        <article class="detail-card"><span class="detail-number">02 / SUS</span><h3>Post-test usability questionnaire</h3><p>We used the System Usability Scale (SUS) to assess participants' perceived usability of the existing website.</p></article>
+        <article class="detail-card"><span class="detail-number">03 / INTERVIEW</span><h3>Post-test interviews</h3><p>We explored participants' understanding of saving and temporary lists, awareness of the personal bookshelf, and confusion during their tasks.</p></article>
+        <article class="detail-card"><span class="detail-number">04 / INSIGHT</span><h3>Synthesize pain points</h3><p>The relationship between collections and the bookshelf was unclear, book information did not match users' mental models, and the bookshelf interface was cluttered.</p></article>
+      </div>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the TAAZE problem and requirements analysis"><img src="assets/taaze-insights.webp" width="2800" height="1105" alt="Three TAAZE pain points: unclear connection between collection and bookshelf, book information architecture that differs from user expectations, and a cluttered bookshelf" loading="lazy"></button><figcaption>Three core pain points and corresponding design goals identified through research.</figcaption></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Design strategy: Connect saving, categorizing, and the personal bookshelf</h2>
+      <div class="case-detail-grid">
+        <article class="detail-card"><span class="detail-number">01</span><h3>Consolidate overlapping collection features</h3><p>Combine temporary lists and favorites into a unified collection action, with clear language and interface cues that guide users to their bookshelf.</p></article>
+        <article class="detail-card"><span class="detail-number">02</span><h3>Reorganize the book information hierarchy</h3><p>Distinguish primary and secondary actions and information, helping users find collection and purchase entry points more quickly.</p></article>
+        <article class="detail-card"><span class="detail-number">03</span><h3>Restructure the personal bookshelf</h3><p>Organize books, wanted items, secondhand store listings, and reviews, and introduce visual book categories for easier recognition.</p></article>
+        <article class="detail-card"><span class="detail-number">04</span><h3>Design the next step after saving</h3><p>Allow users to select or create a category while saving a book, then provide a clear path to find the collection on their bookshelf.</p></article>
+      </div>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the collection UI flow"><img src="assets/taaze-flow.webp" width="2800" height="1188" alt="TAAZE collection experience user interface flow" loading="lazy"></button><figcaption>UI flow — connecting saving, categorizing, finding books, and returning to the bookshelf.</figcaption></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Before and after: From book details to the personal bookshelf</h2>
+      <p>Retain the personal bookshelf's existing product name and positioning while improving discoverability through clearer action hierarchy, collection language, and category interfaces.</p>
+      <div class="case-figure-grid">
+        <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the book detail page comparison"><img src="assets/taaze-before-after-books.webp" width="2800" height="1540" alt="TAAZE book detail page before and after redesign" loading="lazy"></button><figcaption>Book detail page — combine saving and temporary lists, simplify action hierarchy, and offer direct categorization when collecting books.</figcaption></figure>
+        <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the personal bookshelf comparison"><img src="assets/taaze-before-after-shelf.webp" width="2800" height="1500" alt="TAAZE personal bookshelf homepage before and after redesign" loading="lazy"></button><figcaption>Personal bookshelf — reorganize information sections and notification entry points, and present collection categories visually.</figcaption></figure>
+      </div>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the full collection design proposal"><img src="assets/taaze-proposal.webp" width="2800" height="1880" alt="Redesigned book detail page, collection modal, and personal bookshelf" loading="lazy"></button><figcaption>Design proposal — guide users from the book detail page to saving books and managing their personal collection.</figcaption></figure>
+    </section>
+
+    <section class="case-section" id="validation">
+      <h2>Prototype validation: Evaluate the results with data</h2>
+      <p>After completing the redesigned prototype, we recruited six additional existing TAAZE users to perform the same tasks using the same usability testing method, assessing the efficiency and perceived usability of the new experience.</p>
+      <div class="research-results" aria-label="Usability testing results for the original and redesigned versions">
+        <article class="research-result"><h3>SUS usability score</h3><div class="result-numbers"><span class="result-before">29</span><span class="result-arrow">→</span><span class="result-after">89</span></div><div class="result-row"><span>Original</span><div class="result-track"><span class="result-bar" style="--result-width:29%"></span></div><strong>29</strong></div><div class="result-row after"><span>New prototype</span><div class="result-track"><span class="result-bar" style="--result-width:89%"></span></div><strong>89</strong></div></article>
+        <article class="research-result"><h3>Average task completion time</h3><div class="result-numbers"><span class="result-before">6<small> min</small></span><span class="result-arrow">→</span><span class="result-after">~2<small> min</small></span></div><div class="result-row"><span>Original</span><div class="result-track"><span class="result-bar" style="--result-width:100%"></span></div><strong>6 min</strong></div><div class="result-row after"><span>New prototype</span><div class="result-track"><span class="result-bar" style="--result-width:35%"></span></div><strong>~2 min</strong></div></article>
+      </div>
+      <p class="research-note">The original test included seven users, and the redesigned prototype test included six different users. Both rounds used the same tasks and testing method as part of this independent design project.</p>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the redesigned prototype usability testing report"><img src="assets/taaze-validation.webp" width="2800" height="1195" alt="The redesigned prototype's four tasks averaged approximately two minutes in total, and the SUS score increased from 29 for the original version to 89 for the prototype" loading="lazy"></button><figcaption>Original prototype validation chart and summarized post-test interview observations.</figcaption></figure>
+    </section>
+    <aside class="case-callout"><strong>Design outcome</strong><p>User research informed the redesign, reconnecting book collection, categorization, and personal bookshelf workflows. Prototype testing showed shorter average task completion times and a higher perceived usability score.</p></aside>
+    <section class="case-section">
+      <h2>Full case study and interactive prototype</h2>
+      <p>Collaborators — Jau-Min Wu and Yuan-Hsin Liang.</p>
+      <div class="case-links">
+        <a class="button" href="https://www.figma.com/proto/JFHHyeF7U9pshWYYG8bLBI/TINA-TAZEE?page-id=0%253A1&amp;type=design&amp;node-id=1-4&amp;viewport=547%252C485%252C0.22&amp;t=TKeSLRjsey79eeCF-1&amp;scaling=scale-down&amp;starting-point-node-id=1%253A4&amp;mode=design" target="_blank" rel="noopener noreferrer">Figma interactive prototype <span>↗</span></a>
+        <a class="button secondary" href="https://www.figma.com/file/WLf15XSnwAeK7KbU0TPZqN/TAZEE-UI-FLOW?type=whiteboard&amp;node-id=2%253A373&amp;t=TRKFun2HTZfY37wk-1" target="_blank" rel="noopener noreferrer">Full UI flow <span>↗</span></a>
+        <a class="button secondary" href="https://www.behance.net/gallery/197315549/UIUX-TAAZE" target="_blank" rel="noopener noreferrer">Full Behance case study <span>↗</span></a>
+      </div>
+    </section>
+    <nav class="case-next" aria-label="Other projects"><a href="index.html#work"><span>← ALL WORK</span>Back to all projects</a><a href="draw-chat.html"><span>NEXT PROJECT →</span>Draw &amp; Chat</a></nav>
+  </main>
+  <footer class="case-footer"><div class="shell"><span>© TINA YU · PORTFOLIO</span><a href="https://www.linkedin.com/in/yuwanting" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="index.html#contact">CONTACT ↗</a></div></footer>
+</body>
+</html>
