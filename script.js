@@ -49,7 +49,8 @@ document.querySelectorAll('[data-process]').forEach(process => {
       selectStep(tab);
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       const panelTop = panel.getBoundingClientRect().top;
-      if (panelTop < 0 || panelTop > window.innerHeight - 100) {
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+      if (panelTop < Math.max(0, headerBottom) || panelTop > window.innerHeight - 100) {
         panel.scrollIntoView({ block: 'start' });
       }
     });
