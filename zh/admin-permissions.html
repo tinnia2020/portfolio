@@ -82,7 +82,7 @@
         <span class="process-summary-arrow" aria-hidden="true">→</span>
         <div class="process-summary-item process-summary-ai"><span class="process-summary-label"><span aria-hidden="true">✳</span> AI 輔助</span><strong>100+ <span>頁</span></strong><p>AI 輔助擴充初稿</p></div>
         <span class="process-summary-arrow" aria-hidden="true">→</span>
-        <div class="process-summary-item"><span class="process-summary-label">設計驗收</span><strong class="process-summary-text">逐頁驗收</strong><p>確認規則與交付</p></div>
+        <div class="process-summary-item"><span class="process-summary-label">設計驗收</span><strong class="process-summary-text">逐頁驗收</strong><p>AI 輔助核對、設計師確認</p></div>
       </div>
 
       <div class="process-layout" data-process>
@@ -99,7 +99,7 @@
               <span class="process-tab-number">03</span><span class="process-tab-copy"><strong>設計與擴充</strong><small>從兩頁擴充至百頁以上</small><span class="process-ai-tag">✳ AI 輔助產出</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="process-tab" id="process-tab-4" role="tab" aria-controls="process-panel-4" aria-selected="false" tabindex="-1">
-              <span class="process-tab-number">04</span><span class="process-tab-copy"><strong>驗收與交付</strong><small>逐頁檢查與修正</small></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
+              <span class="process-tab-number">04</span><span class="process-tab-copy"><strong>驗收與交付</strong><small>逐頁檢查與修正</small><span class="process-ai-tag">✳ AI 協助驗收</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </div>
@@ -199,23 +199,29 @@
               <div class="ai-activity"><strong>整理 SPEC</strong><p>協助將各頁的介面狀態與操作規則整理為開發規格初稿，讓後續逐頁核對更有依據。</p></div>
             </aside>
             <div class="process-deliverable"><div><span>AI 擴充階段</span><strong>1 週</strong></div><div><span>最終設計及規格範圍</span><strong>110+ <small>頁</small></strong></div></div>
-            <p class="process-note">AI 輔助快速產出初稿，接著由我進行獨立的逐頁驗收與修正。</p>
+            <p class="process-note">AI 輔助快速產出初稿，後續由我搭配 AI 協助進行逐頁核對與修正。</p>
           </section>
 
           <section class="process-panel" id="process-panel-4" role="tabpanel" aria-labelledby="process-tab-4" tabindex="0" hidden>
             <div class="process-panel-header"><span class="process-panel-stage">04 / 驗收交付</span><span class="process-panel-outcome">產出｜可開發的設計與規格</span></div>
             <h3>逐頁驗收，讓每項規則都能被實作與檢查</h3>
-            <p class="process-lead">初稿完成後，另外安排一週逐頁檢查功能、共用規則與客製例外，修正錯漏，確認 Figma 設計稿、SPEC 與預期的操作行為一致。</p>
+            <p class="process-lead">初稿完成後，另安排一週進行驗收。透過 AI 協助交叉比對 SPEC、Figma 設計稿與實際既有頁面，找出規範衝突、遺漏及舊資料移轉風險，再由我逐頁確認與修正。</p>
             <div class="process-task">
               <h4>逐頁驗收項目</h4>
               <ul class="process-review-list">
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>功能與操作</strong><p>核對頁面各項功能、權限範圍及設定入口，確認沒有遺漏。</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>介面與狀態一致性</strong><p>確認總覽、細項、共用設定與說明文案反映相同的實際操作狀態。</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>例外與邊界情境</strong><p>檢查缺少權限、恢復權限、共用設定變動及未儲存離開等情況。</p></div></li>
-                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>設計稿與 SPEC</strong><p>修正不一致或缺漏之處，確認工程與測試團隊有足夠資訊進行開發和驗收。</p></div></li>
+                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>設計稿與 SPEC</strong><p>交叉核對 SPEC、Figma 設計稿與既有頁面，確認規範是否有衝突或缺漏，釐清開發與驗收依據。</p></div></li>
+                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>舊資料移轉與相容性</strong><p>檢查既有角色、權限設定與舊資料能否對應新版規則，盤點可能無法直接移轉或需要額外處理的情境。</p></div></li>
               </ul>
             </div>
-            <div class="process-review-box"><span class="process-panel-stage">人工驗收</span><h4>一週獨立審查</h4><p>由我逐頁核對設計，確認共用規則及個別例外皆符合需求後，再交付 Figma 設計稿、各頁 SPEC 與驗收檢查項目。</p></div>
+            <aside class="process-ai-box process-ai-expanded">
+              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 輔助｜規範一致性與移轉風險盤點</div>
+              <div class="ai-activity"><strong>規範衝突盤點</strong><p>交叉比對 SPEC、Figma 與實際既有頁面，協助標記操作邏輯不一致、規範相互衝突或未被涵蓋的情境。</p></div>
+              <div class="ai-activity"><strong>舊資料移轉風險</strong><p>協助盤點既有資料與權限設定是否能對應新版架構，找出可能無法直接移轉或需要額外處理的情況。</p></div>
+            </aside>
+            <div class="process-review-box"><span class="process-panel-stage">設計師驗收</span><h4>一週逐頁審查與修正</h4><p>由我確認 AI 標記的問題是否成立，逐頁核對共用規則、客製例外及移轉情境，修正後再交付 Figma 設計稿、各頁 SPEC 與驗收檢查項目。</p></div>
           </section>
         </div>
       </div>

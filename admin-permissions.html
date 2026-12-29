@@ -82,7 +82,7 @@
         <span class="process-summary-arrow" aria-hidden="true">→</span>
         <div class="process-summary-item process-summary-ai"><span class="process-summary-label"><span aria-hidden="true">✳</span> AI-ASSISTED</span><strong>100+ <span>screens</span></strong><p>Expand initial drafts with AI</p></div>
         <span class="process-summary-arrow" aria-hidden="true">→</span>
-        <div class="process-summary-item"><span class="process-summary-label">DESIGN REVIEW</span><strong class="process-summary-text">Screen review</strong><p>Verify rules &amp; hand off</p></div>
+        <div class="process-summary-item"><span class="process-summary-label">DESIGN REVIEW</span><strong class="process-summary-text">Screen review</strong><p>AI-assisted checks &amp; designer review</p></div>
       </div>
 
       <div class="process-layout" data-process>
@@ -99,7 +99,7 @@
               <span class="process-tab-number">03</span><span class="process-tab-copy"><strong>Design &amp; Scale</strong><small>Expand two screens into 100+</small><span class="process-ai-tag">✳ AI-Assisted Production</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="process-tab" id="process-tab-4" role="tab" aria-controls="process-panel-4" aria-selected="false" tabindex="-1">
-              <span class="process-tab-number">04</span><span class="process-tab-copy"><strong>Review &amp; Handoff</strong><small>Review and refine every screen</small></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
+              <span class="process-tab-number">04</span><span class="process-tab-copy"><strong>Review &amp; Handoff</strong><small>Review and refine every screen</small><span class="process-ai-tag">✳ AI-Assisted Review</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </div>
@@ -199,23 +199,29 @@
               <div class="ai-activity"><strong>Draft specifications</strong><p>Organize each screen's interface states and behavior into initial development specifications for subsequent review.</p></div>
             </aside>
             <div class="process-deliverable"><div><span>AI-assisted production phase</span><strong>1 week</strong></div><div><span>Final design and specification scope</span><strong>110+ <small>screens</small></strong></div></div>
-            <p class="process-note">AI accelerated initial production, followed by my independent screen-by-screen review and refinement.</p>
+            <p class="process-note">AI accelerated initial production and supported cross-checking during my screen-by-screen review and refinement.</p>
           </section>
 
           <section class="process-panel" id="process-panel-4" role="tabpanel" aria-labelledby="process-tab-4" tabindex="0" hidden>
             <div class="process-panel-header"><span class="process-panel-stage">04 / REVIEW &amp; HANDOFF</span><span class="process-panel-outcome">OUTPUT · Development-ready designs and specifications</span></div>
             <h3>Review every screen so each rule can be implemented and tested</h3>
-            <p class="process-lead">After completing the initial drafts, I allocated another week to review every screen against its functionality, shared rules, and exceptions, correct errors, and ensure the Figma designs and specifications reflected the expected behavior.</p>
+            <p class="process-lead">After completing the initial drafts, I allocated another week for review. AI helped cross-check the specifications, Figma designs, and existing product screens to flag conflicting rules, omissions, and potential legacy data migration issues. I then reviewed and resolved the findings screen by screen.</p>
             <div class="process-task">
               <h4>Screen-by-screen review checklist</h4>
               <ul class="process-review-list">
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>Functionality and actions</strong><p>Review each feature, permission scope, and configuration entry point for omissions.</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>Interface and state consistency</strong><p>Ensure overview states, detailed permissions, shared settings, and explanatory text all reflect the same actual behavior.</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>Exceptions and edge cases</strong><p>Check scenarios such as missing or restored permissions, changes to shared settings, and leaving a page with unsaved changes.</p></div></li>
-                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>Designs and specifications</strong><p>Correct inconsistencies and omissions so engineering and QA have sufficient information for implementation and acceptance testing.</p></div></li>
+                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>Designs and specifications</strong><p>Cross-check specifications, Figma designs, and existing screens to identify conflicting rules or omissions and clarify implementation requirements.</p></div></li>
+                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>Legacy data migration</strong><p>Review how existing roles, permission settings, and legacy data map to the redesigned rules, and identify cases that may require special migration handling.</p></div></li>
               </ul>
             </div>
-            <div class="process-review-box"><span class="process-panel-stage">DESIGNER-LED REVIEW</span><h4>One week of independent review</h4><p>I reviewed each screen, verified shared rules and individual exceptions against the requirements, and handed off Figma designs, page-level specifications, and review checkpoints.</p></div>
+            <aside class="process-ai-box process-ai-expanded">
+              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI ASSISTANCE · Cross-checking and migration risk review</div>
+              <div class="ai-activity"><strong>Rule conflicts</strong><p>Cross-reference specifications, Figma designs, and existing product screens to flag conflicting behavior, inconsistent rules, and missing scenarios.</p></div>
+              <div class="ai-activity"><strong>Migration risks</strong><p>Review whether legacy data and permission settings can be mapped to the redesigned structure. Flag cases where data may not transfer directly or may require additional handling.</p></div>
+            </aside>
+            <div class="process-review-box"><span class="process-panel-stage">DESIGNER-LED REVIEW</span><h4>One week of screen-by-screen review</h4><p>I validated the issues flagged by AI, assessed shared rules, page-specific exceptions, and migration scenarios, and refined the designs before handing off Figma files, page-level specifications, and review checkpoints.</p></div>
           </section>
         </div>
       </div>
