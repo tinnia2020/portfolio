@@ -6,7 +6,7 @@
   <meta name="description" content="From permission architecture and shared rules to AI-assisted design, I completed 110+ admin interface screens and development specifications.">
   <meta name="theme-color" content="#f9f9f7">
   <title>Admin Permissions Redesign — Tina Yu</title>
-  <link rel="stylesheet" href="editorial.css?v=header-3">
+  <link rel="stylesheet" href="editorial.css?v=case-challenges-4">
   <script src="script.js?v=header-3" defer></script>
 </head>
 <body class="editorial-version editorial-case">
@@ -26,7 +26,7 @@
       <p>Making complex admin permissions easier to understand and establishing shared rules for consistent behavior across the platform.</p>
     </div>
     <div class="case-cover">
-      <button type="button" class="zoomable" aria-label="Enlarge the admin permissions comparison"><img src="assets/admin-workspace-comparison-en.webp" alt="Original role editing and advanced settings dialogs compared with the redesigned role workspace"></button>
+      <button type="button" class="zoomable" aria-label="Enlarge the admin permissions comparison"><img src="assets/admin-workspace-comparison-en.webp?v=masking-2" alt="Original role editing and advanced settings dialogs compared with the redesigned role workspace"></button>
       <div class="cover-caption"><span>PERMISSION SETTINGS / BEFORE &amp; AFTER</span><span>CLICK TO ENLARGE ↗</span></div>
     </div>
     <dl class="case-meta">
@@ -34,12 +34,55 @@
       <div><dt>DESIGN SCOPE</dt><dd>110+ interface screens</dd></div>
       <div><dt>DELIVERABLE</dt><dd>Figma designs &amp; specifications</dd></div>
     </dl>
-    <section class="case-section">
-      <h2>The challenge: Making permissions easier to understand</h2>
-      <p>The existing admin platform spans multiple features, with the same action often appearing on different pages. Administrators need to know what they can do and where permissions are managed. The previous overview could make an available action appear entirely unavailable.</p>
-      <p>I first clarified the rules shared across pages, then mapped exceptions to ensure the overview accurately reflects which actions are available.</p>
+    <section class="case-section case-challenges" id="design-challenges" aria-labelledby="design-challenges-title">
+      <p class="section-index"><span class="index-dot"></span> PROJECT CONTEXT · DESIGN CHALLENGES</p>
+      <h2 id="design-challenges-title">Years of accumulated complexity</h2>
+      <p>The platform evolved over seven to eight years. In its early stages, there was no dedicated designer, and permission features were added incrementally as business needs changed. Over time, special rules and unintended behaviors emerged, some of which became familiar ways of working.</p>
+      <p>As the platform grew to over 100 screens, administrators needed prior knowledge to configure permissions correctly. Inconsistent rules also made the system harder for engineering teams to maintain.</p>
+      <h3 class="case-challenge-subheading">Four design challenges</h3>
+      <div class="case-detail-grid">
+        <article class="detail-card">
+          <span class="detail-number">01</span>
+          <h3>Inconsistent permission dependencies</h3>
+          <p>Advanced settings follow different activation rules across roles and features. Administrators have to remember whether an action depends on view, edit, or other permissions.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-number">02</span>
+          <h3>Misleading permission states</h3>
+          <p>Individual actions may remain available even when the parent edit permission appears disabled, and the reverse can also occur. The overview can be misleading.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-number">03</span>
+          <h3>Unclear hierarchy and scope</h3>
+          <p>Action permissions, applicable data scope, and sensitive data masking are mixed together, making it difficult to understand what each setting affects.</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-number">04</span>
+          <h3>Fragmented sensitive data settings</h3>
+          <p>The same sensitive data may need to be configured repeatedly across pages, increasing the effort and risk of missed settings.</p>
+        </article>
+      </div>
     </section>
 
+    <section class="case-section case-design-goals" id="design-goals" aria-labelledby="design-goals-title">
+      <p class="section-index"><span class="index-dot"></span> DESIGN GOALS</p>
+      <h2 id="design-goals-title">Make permission rules understandable</h2>
+      <p>My goal was to reduce reliance on prior knowledge by restructuring the permission model and making its logic clearer through the user experience.</p>
+      <div class="case-detail-grid design-goal-grid">
+        <article class="detail-card">
+          <h3>Clear architecture</h3>
+          <p>Clarify the permission hierarchy and where each setting belongs.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Transparent states</h3>
+          <p>Make the interface accurately reflect which actions are available.</p>
+        </article>
+        <article class="detail-card">
+          <h3>UX guidance</h3>
+          <p>Use contextual hints, explanatory copy, and state feedback to help administrators understand complex rules and their next steps.</p>
+        </article>
+      </div>
+    </section>
 
     <section class="case-section case-interface-comparison" id="interface-comparison" aria-labelledby="interface-comparison-title">
       <p class="section-index"><span class="index-dot"></span> BEFORE &amp; AFTER · INTERFACE DESIGN</p>
@@ -55,8 +98,8 @@
           </figure>
           <figure class="case-interface-figure">
             <div class="case-interface-figure-heading"><span>02</span><h4>Advanced settings</h4></div>
-            <button type="button" class="zoomable" aria-label="Enlarge the original advanced settings dialog"><img src="assets/admin-workspace-before-advanced-en.webp" alt="Original advanced settings dialog with grouped checkboxes for individual action permissions" loading="lazy"></button>
-            <figcaption><p>Detailed action permissions are grouped in a second dialog, requiring administrators to switch between layers to review or change settings.</p><span class="case-image-hint">Click to enlarge ↗</span></figcaption>
+            <button type="button" class="zoomable" aria-label="Enlarge the original advanced settings dialog"><img src="assets/admin-workspace-before-advanced-en.webp?v=masking-2" alt="Original advanced settings dialog with individual actions and sensitive data masking options for phone numbers and bank accounts" loading="lazy"></button>
+            <figcaption><p>Detailed actions and sensitive data masking options are grouped together in a second dialog, requiring administrators to switch between layers to review or change settings.</p><span class="case-image-hint">Click to enlarge ↗</span></figcaption>
           </figure>
         </div>
       </div>
@@ -227,18 +270,7 @@
       </div>
     </section>
 
-    <section class="case-section">
-      <h2>Interface states: Make every permission self-explanatory</h2>
-      <p>The overview shows which actions are available. The details explain where permission settings are managed, whether an action can be performed, and what to do next.</p>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the before-and-after permission summary comparison"><img src="assets/admin-comparison-en.webp" alt="Before and after comparison of the permission summary, showing partial action availability in the redesigned overview" loading="lazy"></button><figcaption>The redesigned overview reflects partial access when only some detailed actions are available.</figcaption></figure>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the three permission interface states"><img src="assets/admin-states-en.webp" alt="Three interface states: editable here, managed elsewhere, and unavailable" loading="lazy"></button><figcaption>Roles, action names, and interface examples have been redrawn to illustrate the original design problem.</figcaption></figure>
-    </section>
     <aside class="case-callout"><strong>Design outcome</strong><p>Delivered Figma designs and specifications for 110+ permission screens, shared state rules, page-level behavior, and review checkpoints for edge cases.</p></aside>
-    <section class="case-section">
-      <h2>Full case study documents</h2>
-      <p>Explore the case study, before-and-after comparison, and permission architecture in greater detail.</p>
-      <div class="case-links"><a class="button" href="assets/admin-case-en.pdf" target="_blank" rel="noopener noreferrer">English case study PDF <span>↗</span></a><a class="button secondary" href="assets/admin-case-zh.pdf" target="_blank" rel="noopener noreferrer">Chinese case study PDF <span>↗</span></a><a class="button secondary" href="assets/admin-before-after-en.pdf" target="_blank" rel="noopener noreferrer">Before &amp; after PDF <span>↗</span></a><a class="button secondary" href="assets/admin-architecture-en.pdf" target="_blank" rel="noopener noreferrer">Architecture PDF <span>↗</span></a></div>
-    </section>
     <nav class="case-next" aria-label="Other projects"><a href="index.html#work"><span>← ALL WORK</span>Back to all projects</a><a href="boomii.html"><span>NEXT PROJECT →</span>Boomii AI Booking Platform</a></nav>
   </main>
   <footer class="case-footer"><div class="shell"><span>© TINA YU · PORTFOLIO</span><a href="https://www.linkedin.com/in/yuwanting" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="index.html#contact">CONTACT ↗</a></div></footer>

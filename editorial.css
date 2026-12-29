@@ -499,3 +499,13 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
   .case-interface-figure figcaption { padding: 13px; }
   .case-interface-after figcaption { flex-direction: column; align-items: flex-start; }
 }
+
+.case-challenges, .case-design-goals { scroll-margin-top: 110px; }
+.case-challenge-subheading { font-size: 20px; line-height: 1.4; font-weight: 650; margin: 30px 0 0; }
+.case-challenges .case-detail-grid { margin-top: 16px; }
+.case-challenges .detail-number { font: 500 26px/1 var(--display); }
+.case-challenges .detail-card h3, .case-design-goals .detail-card h3 { margin-top: 10px; }
+.design-goal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .design-goal-grid { grid-template-columns: 1fr; }
+}

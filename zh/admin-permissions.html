@@ -6,7 +6,7 @@
   <meta name="description" content="從權限架構規劃、共用規則到 AI 輔助設計，完成 110+ 頁後台權限介面與開發規格。">
   <meta name="theme-color" content="#f9f9f7">
   <title>後台管理員權限改版 — Tina Yu</title>
-  <link rel="stylesheet" href="../editorial.css?v=header-3">
+  <link rel="stylesheet" href="../editorial.css?v=case-challenges-4">
   <script src="../script.js?v=header-3" defer></script>
 </head>
 <body class="editorial-version editorial-case">
@@ -26,7 +26,7 @@
       <p>讓複雜的後台操作權限更清楚，並建立共用規則，讓整個系統的操作狀態更一致。</p>
     </div>
     <div class="case-cover">
-      <button type="button" class="zoomable" aria-label="放大管理員權限改版前後比較"><img src="../assets/admin-workspace-comparison-zh.webp" alt="舊版角色編輯及進階設定彈窗，與新版角色權限管理頁面對照"></button>
+      <button type="button" class="zoomable" aria-label="放大管理員權限改版前後比較"><img src="../assets/admin-workspace-comparison-zh.webp?v=masking-2" alt="舊版角色編輯及進階設定彈窗，與新版角色權限管理頁面對照"></button>
       <div class="cover-caption"><span>權限設定 / 改版前後</span><span>點擊放大 ↗</span></div>
     </div>
     <dl class="case-meta">
@@ -34,12 +34,55 @@
       <div><dt>設計範圍</dt><dd>110+ 頁介面</dd></div>
       <div><dt>交付內容</dt><dd>Figma 設計稿與 SPEC</dd></div>
     </dl>
-    <section class="case-section">
-      <h2>挑戰｜權限設定如何變得更容易理解？</h2>
-      <p>既有後台橫跨多個功能，同一項操作可能出現在不同頁面。管理員必須確認「我能做什麼」以及「權限在哪裡設定」，但舊版總覽可能讓人誤以為某項操作完全不可用。</p>
-      <p>我先釐清各頁面共用的權限規則，再拆解例外情境，讓總覽顯示與實際操作結果保持一致。</p>
+    <section class="case-section case-challenges" id="design-challenges" aria-labelledby="design-challenges-title">
+      <p class="section-index"><span class="index-dot"></span> 設計背景 · 痛點盤點</p>
+      <h2 id="design-challenges-title">七至八年累積的權限設定問題</h2>
+      <p>系統歷經七至八年的持續擴充，早期尚未有專職設計師參與規劃，權限功能隨著業務需求逐步疊加，形成許多特殊規則與非預期行為，部分行為也逐漸成為使用者習慣的操作方式。</p>
+      <p>隨著系統擴充至 100+ 頁面，管理員需要具備一定的先備知識，才能正確理解與設定權限，開發團隊也面臨規則不一致與維護困難的問題。</p>
+      <h3 class="case-challenge-subheading">四大設計痛點</h3>
+      <div class="case-detail-grid">
+        <article class="detail-card">
+          <span class="detail-number">01</span>
+          <h3>權限連動規則不一致</h3>
+          <p>不同角色與功能的進階設定有不同的啟用條件，有些跟隨檢視權限、有些跟隨編輯權限，使用者必須記住各項特殊規則。</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-number">02</span>
+          <h3>顯示狀態與實際權限不符</h3>
+          <p>即使外層顯示編輯權限未啟用，細部操作仍可能可用，反之亦然，容易讓使用者誤判。</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-number">03</span>
+          <h3>權限層級與設定目的不明確</h3>
+          <p>操作權限、適用資料範圍及敏感資料隱碼設定混合在一起，難以理解各項設定的影響範圍。</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-number">04</span>
+          <h3>敏感資料設定分散</h3>
+          <p>相同的敏感資料可能需要跨多個頁面重複設定，增加操作成本與遺漏風險。</p>
+        </article>
+      </div>
     </section>
 
+    <section class="case-section case-design-goals" id="design-goals" aria-labelledby="design-goals-title">
+      <p class="section-index"><span class="index-dot"></span> 核心設計目標</p>
+      <h2 id="design-goals-title">讓使用者理解權限規則，降低對先備知識的依賴</h2>
+      <p>我從權限架構及操作體驗著手，讓原本複雜的規則更容易理解與設定。</p>
+      <div class="case-detail-grid design-goal-grid">
+        <article class="detail-card">
+          <h3>架構優化</h3>
+          <p>重新釐清權限層級與設定歸屬。</p>
+        </article>
+        <article class="detail-card">
+          <h3>狀態透明化</h3>
+          <p>讓介面準確反映實際可用的操作。</p>
+        </article>
+        <article class="detail-card">
+          <h3>UX 引導</h3>
+          <p>透過情境提示、說明文案與狀態回饋，協助使用者理解複雜規則及下一步操作。</p>
+        </article>
+      </div>
+    </section>
 
     <section class="case-section case-interface-comparison" id="interface-comparison" aria-labelledby="interface-comparison-title">
       <p class="section-index"><span class="index-dot"></span> 改版前後 · 介面設計</p>
@@ -55,8 +98,8 @@
           </figure>
           <figure class="case-interface-figure">
             <div class="case-interface-figure-heading"><span>02</span><h4>進階設定</h4></div>
-            <button type="button" class="zoomable" aria-label="放大舊版進階設定彈窗"><img src="../assets/admin-workspace-before-advanced-zh.webp" alt="舊版進階設定彈窗，以分組的核取方塊設定細部操作權限" loading="lazy"></button>
-            <figcaption><p>細部操作集中在另一個彈窗，以分組勾選的方式設定，需切換畫面才能查看或調整各項權限。</p><span class="case-image-hint">點擊畫面放大 ↗</span></figcaption>
+            <button type="button" class="zoomable" aria-label="放大舊版進階設定彈窗"><img src="../assets/admin-workspace-before-advanced-zh.webp?v=masking-2" alt="舊版進階設定彈窗，同時呈現細部操作與手機、銀行帳號等隱碼選項" loading="lazy"></button>
+            <figcaption><p>細部操作與資料隱碼選項混在同一個進階設定彈窗，需切換畫面才能查看或調整各項權限。</p><span class="case-image-hint">點擊畫面放大 ↗</span></figcaption>
           </figure>
         </div>
       </div>
@@ -227,18 +270,7 @@
       </div>
     </section>
 
-    <section class="case-section">
-      <h2>介面狀態｜讓每種權限自己說明</h2>
-      <p>總覽先呈現實際可用的操作，細項再指出權限由哪裡管理、目前能否使用，以及需要的下一步。</p>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大權限總覽狀態的改版前後比較"><img src="../assets/admin-comparison.webp" alt="權限總覽改版前後比較：操作部分可用時，改版後清楚顯示部分可用狀態" loading="lazy"></button><figcaption>權限總覽狀態的改版重點。細部操作部分可用時，總覽會同步呈現實際可用狀態。</figcaption></figure>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大權限介面的三種狀態"><img src="../assets/admin-states.webp" alt="可在此編輯、由其他頁面管理及目前無法使用的三種介面狀態" loading="lazy"></button><figcaption>案例中的角色、操作名稱與畫面皆為依原案問題重繪的示意。</figcaption></figure>
-    </section>
     <aside class="case-callout"><strong>設計成果</strong><p>完成 110+ 頁權限介面的 Figma 設計稿與 SPEC、共用狀態規則、頁面操作規格與例外情境檢查項目。</p></aside>
-    <section class="case-section">
-      <h2>完整案例文件</h2>
-      <p>可開啟中文版、英文版及不同角度的詳細案例。</p>
-      <div class="case-links"><a class="button" href="../assets/admin-case-zh.pdf" target="_blank" rel="noopener noreferrer">中文版案例 PDF <span>↗</span></a><a class="button secondary" href="../assets/admin-case-en.pdf" target="_blank" rel="noopener noreferrer">英文版案例 PDF <span>↗</span></a><a class="button secondary" href="../assets/admin-before-after-zh.pdf" target="_blank" rel="noopener noreferrer">前後對照 PDF <span>↗</span></a><a class="button secondary" href="../assets/admin-architecture-zh.pdf" target="_blank" rel="noopener noreferrer">架構版 PDF <span>↗</span></a></div>
-    </section>
     <nav class="case-next" aria-label="其他作品"><a href="index.html#work"><span>← 所有作品</span>返回所有作品</a><a href="boomii.html"><span>下一個作品 →</span>Boomii AI 預約管理平台</a></nav>
   </main>
   <footer class="case-footer"><div class="shell"><span>© TINA YU · 作品集</span><a href="https://www.linkedin.com/in/yuwanting" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="index.html#contact">聯絡 ↗</a></div></footer>
