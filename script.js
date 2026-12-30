@@ -79,7 +79,7 @@ if (zoomButtons.length > 0) {
   const lightbox = document.createElement('dialog');
   lightbox.className = 'lightbox';
   lightbox.setAttribute('aria-label', isChinese ? '放大作品畫面' : 'Enlarged project image');
-  lightbox.innerHTML = `<div class="lightbox-bar"><span class="lightbox-caption"></span><button class="lightbox-close" type="button">${isChinese ? '關閉' : 'Close'} ×</button></div><img alt="">`;
+  lightbox.innerHTML = `<div class="lightbox-bar"><span class="lightbox-caption"></span><button class="lightbox-close" type="button">${isChinese ? '關閉' : 'Close'} <svg class="site-icon site-icon--close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img alt="">`;
   document.body.append(lightbox);
   const enlargedImage = lightbox.querySelector('img');
   const closeButton = lightbox.querySelector('button');
