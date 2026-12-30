@@ -712,3 +712,10 @@ html[lang="zh-Hant"] .practice-featured .practice-card h3 { font-size: clamp(21p
   .reward-view-grid .reward-mobile-view { width: min(100%,390px); justify-self: center; }
   .reward-state-card { padding: 16px; }
 }
+
+/* Keep the original Boomii phone preview uncropped in the smaller carousel card. */
+.more-track .archive-boomii .archive-boomii-dashboard { object-fit: contain; }
+.more-track .archive-boomii .editorial-phone { width: 27%; right: 5%; bottom: 4%; }
+.more-track .archive-boomii .editorial-phone img { display: block; width: 100%; height: auto; object-fit: contain; transform: none; }
+.more-track .archive-link:hover .archive-boomii .archive-boomii-dashboard { transform: none; }
+.more-track .archive-boomii .archive-arrow { left: 10px; right: auto; }
