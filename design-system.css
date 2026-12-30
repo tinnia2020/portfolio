@@ -173,3 +173,12 @@
 .insight-table-row > strong { margin-right: 12px; font-size: 14px; }
 .insight-main .case-section > .download-link { display: inline-flex; margin-top: 12px; }
 @media (max-width: 760px) { .ds-article-grid { grid-template-columns: 1fr; } .insight-table-row > strong { width: 100%; } }
+
+/* Case 02 refactoring narrative and single research call to action. */
+.ds-case-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ds-research-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 25px; }
+.ds-research-cta p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.75; }
+.ds-research-cta .button { flex: 0 0 auto; white-space: normal; }
+.ds-case-examples > .ds-comparison-block { margin-top: 23px; padding-top: 20px; }
+.ds-case-examples > .ds-comparison-block > h4 { font-size: clamp(19px,2vw,24px); font-weight: 650; margin: 0 0 10px; }
+@media (max-width: 760px) { .ds-case-three { grid-template-columns: 1fr; } .ds-research-cta { align-items: flex-start; flex-direction: column; gap: 12px; } .ds-research-cta .button { max-width: 100%; } }
