@@ -505,7 +505,7 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
 .case-challenges .case-detail-grid { margin-top: 16px; }
 .case-challenges .detail-number { font: 500 26px/1 var(--display); }
 .case-challenges .detail-card h3, .case-design-goals .detail-card h3 { margin-top: 10px; }
-.design-goal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.design-goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) {
   .design-goal-grid { grid-template-columns: 1fr; }
 }
