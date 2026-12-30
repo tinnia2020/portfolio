@@ -101,3 +101,32 @@ if (zoomButtons.length > 0) {
   });
   lightbox.addEventListener('close', () => previousFocus?.focus());
 }
+
+// Additional work uses native horizontal scrolling, with controls for keyboard and pointer users.
+document.querySelectorAll('[data-carousel]').forEach(carousel => {
+  const track = carousel.querySelector('[data-carousel-track]');
+  const previous = carousel.querySelector('[data-prev]');
+  const next = carousel.querySelector('[data-next]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const move = direction => {
+    const first = track.firstElementChild;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: direction * (first.getBoundingClientRect().width + gap), behavior: motion.matches ? 'instant' : 'smooth' });
+  };
+  const update = () => {
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('keydown', event => {
+    if (event.target !== track) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      move(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
