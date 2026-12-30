@@ -342,7 +342,21 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
 .process-tab[aria-selected="true"] { background: var(--lime); border-color: #edc4b9; border-left-color: var(--accent); box-shadow: none; transform: none; }
 .process-tab-number { font-family: var(--display); color: var(--accent-text); }
 .process-tab-copy strong { font-weight: 650; }
-.process-ai-tag { background: #fff6f1; border: 1px solid #ebc2b4; color: var(--accent-text); border-radius: 0; }
+.process-ai-tag {
+  background: #fff6f1; border: 1px solid #ebc2b4; color: var(--accent-text); border-radius: 0;
+  box-sizing: border-box; max-width: 100%; padding: 5px 7px; font-size: 12px;
+  font-weight: 600; line-height: 1.5; white-space: normal; overflow-wrap: anywhere;
+}
+.design-process > .process-layout { margin-top: 26px; }
+.design-process .process-ai-box-label { overflow-wrap: anywhere; }
+@media (min-width: 851px) and (max-width: 1100px), (min-width: 851px) and (max-height: 780px) {
+  .design-process .process-navigation { position: static; }
+}
+@media (max-width: 560px) {
+  .design-process .process-tabs { grid-template-columns: 1fr; }
+  .design-process .process-tab { min-height: 0; }
+  .design-process .process-tab-copy { width: 100%; }
+}
 .process-detail { background: white; border: 1px solid var(--line); border-radius: 0; box-shadow: none; }
 .process-panel-stage { color: var(--accent-text); }
 .process-panel h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; word-spacing: .05em; }
@@ -638,4 +652,13 @@ html[lang="zh-Hant"] .practice-featured .practice-card h3 { font-size: clamp(21p
   html[lang="zh-Hant"] .practice-section .section-heading h2 { font-size: clamp(33px,9vw,47px); text-wrap: balance; }
   .practice-featured .practice-cover { display: grid; place-items: center; background: #e8e7e1; }
   .practice-featured .practice-cover img { height: auto; min-height: 0; aspect-ratio: 16/9; object-fit: contain; object-position: center; }
+}
+
+/* Combined research and knowledge-sharing topic index. */
+.insight-list.insight-list-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.insight-list.insight-list-three article { border-right: 1px solid var(--line); }
+.insight-list.insight-list-three article:last-child { border-right: 0; }
+@media (max-width: 760px) {
+  .insight-list.insight-list-three { grid-template-columns: 1fr; }
+  .insight-list.insight-list-three article { border-right: 0; }
 }

@@ -6,7 +6,7 @@
   <meta name="description" content="從權限架構規劃、共用規則到 AI 輔助設計，完成 110+ 頁後台權限介面與開發規格。">
   <meta name="theme-color" content="#f9f9f7">
   <title>後台管理員權限改版 — Tina Yu</title>
-  <link rel="stylesheet" href="../editorial.css?v=case-goals-1">
+  <link rel="stylesheet" href="../editorial.css?v=case-ai-2">
   <script src="../script.js?v=insights-2" defer></script>
 </head>
 <body class="editorial-version editorial-case">
@@ -85,36 +85,28 @@
       <h2 id="process-title">我如何用 AI 擴充權限介面設計</h2>
       <p>從權限架構與共用規則著手，建立兩頁設計基準，再透過 AI 擴充設計稿與規格，最後逐頁核對功能、規則及例外情境。</p>
 
-      <div class="process-summary" aria-label="設計流程重點">
-        <div class="process-summary-item"><span class="process-summary-label">設計基準</span><strong>2 <span>頁</span></strong><p>建立設計基準</p></div>
-        <span class="process-summary-arrow" aria-hidden="true">→</span>
-        <div class="process-summary-item process-summary-ai"><span class="process-summary-label"><span aria-hidden="true">✳</span> AI 輔助</span><strong>100+ <span>頁</span></strong><p>AI 輔助擴充初稿</p></div>
-        <span class="process-summary-arrow" aria-hidden="true">→</span>
-        <div class="process-summary-item"><span class="process-summary-label">設計驗收</span><strong class="process-summary-text">逐頁驗收</strong><p>AI 輔助核對、設計師確認</p></div>
-      </div>
-
       <div class="process-layout" data-process>
         <div class="process-navigation">
           <p class="process-navigation-label">四個設計步驟</p>
           <div class="process-tabs" role="tablist" aria-label="權限介面設計流程" aria-orientation="vertical">
             <button type="button" class="process-tab" id="process-tab-1" role="tab" aria-controls="process-panel-1" aria-selected="true" tabindex="0">
-              <span class="process-tab-number">01</span><span class="process-tab-copy"><strong>盤點與選擇架構</strong><small>釐清權限的層級與歸屬</small><span class="process-ai-tag">✳ AI 協助分類</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
+              <span class="process-tab-number">01</span><span class="process-tab-copy"><strong>現況盤點與架構規劃</strong><small>釐清權限層級與設定歸屬</small><span class="process-ai-tag"><span aria-hidden="true">✳</span> AI 應用：透過對話比較架構方案，依公司需求調整</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="process-tab" id="process-tab-2" role="tab" aria-controls="process-panel-2" aria-selected="false" tabindex="-1">
-              <span class="process-tab-number">02</span><span class="process-tab-copy"><strong>定義規則與例外</strong><small>建立可共用的操作規則</small><span class="process-ai-tag">✳ AI 整理規則</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
+              <span class="process-tab-number">02</span><span class="process-tab-copy"><strong>定義共用規則與例外</strong><small>建立一致的操作邏輯與例外處理方式</small><span class="process-ai-tag"><span aria-hidden="true">✳</span> AI 應用：歸納既有規則與客製例外情境</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="process-tab" id="process-tab-3" role="tab" aria-controls="process-panel-3" aria-selected="false" tabindex="-1">
-              <span class="process-tab-number">03</span><span class="process-tab-copy"><strong>設計與擴充</strong><small>從兩頁擴充至百頁以上</small><span class="process-ai-tag">✳ AI 輔助產出</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
+              <span class="process-tab-number">03</span><span class="process-tab-copy"><strong>建立基準與擴充設計</strong><small>以兩頁設計基準延伸至百頁以上</small><span class="process-ai-tag"><span aria-hidden="true">✳</span> AI 應用：依設計準則自動生成 100+ 頁規格初稿</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="process-tab" id="process-tab-4" role="tab" aria-controls="process-panel-4" aria-selected="false" tabindex="-1">
-              <span class="process-tab-number">04</span><span class="process-tab-copy"><strong>驗收與交付</strong><small>逐頁檢查與修正</small><span class="process-ai-tag">✳ AI 協助驗收</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
+              <span class="process-tab-number">04</span><span class="process-tab-copy"><strong>逐頁驗收與交付</strong><small>確認規格一致性與舊資料移轉可行性</small><span class="process-ai-tag"><span aria-hidden="true">✳</span> AI 應用：交叉核對 Confluence、Figma 與既有系統架構，辨識規則衝突與資料移轉風險</span></span><span class="process-tab-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </div>
 
         <div class="process-detail">
           <section class="process-panel" id="process-panel-1" role="tabpanel" aria-labelledby="process-tab-1" tabindex="0">
-            <div class="process-panel-header"><span class="process-panel-stage">01 / 架構規劃</span><span class="process-panel-outcome">產出｜權限架構</span></div>
+            <div class="process-panel-header"><span class="process-panel-stage">01 / 現況盤點與架構規劃</span><span class="process-panel-outcome">產出｜權限架構</span></div>
             <h3>釐清權限應該在哪一個層級設定</h3>
             <p class="process-lead">以兩年半的產品經驗盤點既有頁面、操作與權限，理解各功能的關聯，再比較常見的管理架構，依公司的規模與實際需求做設計取捨。</p>
             <div class="process-task">
@@ -126,8 +118,8 @@
               </ol>
             </div>
             <aside class="process-ai-box">
-              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 輔助｜盤點與分類</div>
-              <p>協助將既有功能及權限項目分類、整理成可比較的資訊。我再依產品經驗核對分類、評估架構選項，決定適合實際需求的權限層級。</p>
+              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 應用：透過對話比較架構方案，依公司需求調整</div>
+              <p>透過 AI 對話整理既有功能及權限項目、比較架構方案，並探索符合公司需求的調整方式。我再依產品經驗核對分類及架構選項，決定適合實際需求的權限層級。</p>
             </aside>
             <div class="architecture-section">
               <h4>權限架構的取捨</h4>
@@ -162,7 +154,7 @@
           </section>
 
           <section class="process-panel" id="process-panel-2" role="tabpanel" aria-labelledby="process-tab-2" tabindex="0" hidden>
-            <div class="process-panel-header"><span class="process-panel-stage">02 / 規則定義</span><span class="process-panel-outcome">產出｜共用規則與例外</span></div>
+            <div class="process-panel-header"><span class="process-panel-stage">02 / 共用規則與例外</span><span class="process-panel-outcome">產出｜共用規則與例外</span></div>
             <h3>先定義共用規則，再處理個別情境</h3>
             <p class="process-lead">確認權限架構後，逐一釐清總覽、細項、操作狀態與設定來源之間的關係，整理為可套用到不同頁面的規則，並記錄特殊的操作需求。</p>
             <div class="process-task">
@@ -174,7 +166,7 @@
               </ol>
             </div>
             <aside class="process-ai-box">
-              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 輔助｜統整規則與例外</div>
+              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 應用：歸納既有規則與客製例外情境</div>
               <p>協助整理共用規則、歸納各頁差異及統整例外情境。我反覆核對分類和操作行為，確認規則適用範圍，再決定哪些例外需要另行處理。</p>
             </aside>
             <div class="process-task process-rule-section">
@@ -189,7 +181,7 @@
           </section>
 
           <section class="process-panel" id="process-panel-3" role="tabpanel" aria-labelledby="process-tab-3" tabindex="0" hidden>
-            <div class="process-panel-header"><span class="process-panel-stage">03 / 設計與 AI 擴充</span><span class="process-panel-outcome">產出｜Figma 與 SPEC 初稿</span></div>
+            <div class="process-panel-header"><span class="process-panel-stage">03 / 建立基準與擴充設計</span><span class="process-panel-outcome">產出｜Figma 與 SPEC 初稿</span></div>
             <h3>建立 2 頁設計基準，擴充至 100+ 頁</h3>
             <p class="process-lead">選擇具有代表性的兩頁進行設計，先把共用介面、權限狀態與規格內容確定下來，再將已確認的規則與基準交給 AI 協助擴充其餘頁面。</p>
             <div class="process-task">
@@ -201,32 +193,32 @@
               </ol>
             </div>
             <aside class="process-ai-box process-ai-expanded">
-              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 輔助｜提案、原型與批次產出</div>
+              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 應用：依設計準則自動生成 100+ 頁規格初稿</div>
               <div class="ai-activity"><strong>提案與原型</strong><p>在建立兩頁基準的過程中協助探索介面方案與原型。</p></div>
               <div class="ai-activity"><strong>擴充 Figma 畫面</strong><p>依設計基準、共用規則與各頁例外，協助製作其餘頁面的設計稿。</p></div>
-              <div class="ai-activity"><strong>整理 SPEC</strong><p>協助將各頁的介面狀態與操作規則整理為開發規格初稿，讓後續逐頁核對更有依據。</p></div>
+              <div class="ai-activity"><strong>整理 SPEC</strong><p>依已確認的設計準則自動生成 100+ 頁開發規格初稿，包含各頁的介面狀態與操作規則，提供後續逐頁核對的依據。</p></div>
             </aside>
             <div class="process-deliverable"><div><span>AI 擴充階段</span><strong>1 週</strong></div><div><span>最終設計及規格範圍</span><strong>110+ <small>頁</small></strong></div></div>
             <p class="process-note">AI 輔助快速產出初稿，後續由我搭配 AI 協助進行逐頁核對與修正。</p>
           </section>
 
           <section class="process-panel" id="process-panel-4" role="tabpanel" aria-labelledby="process-tab-4" tabindex="0" hidden>
-            <div class="process-panel-header"><span class="process-panel-stage">04 / 驗收交付</span><span class="process-panel-outcome">產出｜可開發的設計與規格</span></div>
+            <div class="process-panel-header"><span class="process-panel-stage">04 / 逐頁驗收與交付</span><span class="process-panel-outcome">產出｜可開發的設計與規格</span></div>
             <h3>逐頁驗收，讓每項規則都能被實作與檢查</h3>
-            <p class="process-lead">初稿完成後，另安排一週進行驗收。透過 AI 協助交叉比對 SPEC、Figma 設計稿與實際既有頁面，找出規範衝突、遺漏及舊資料移轉風險，再由我逐頁確認與修正。</p>
+            <p class="process-lead">初稿完成後，另安排一週進行驗收。透過 AI 協助交叉核對 Confluence 規格、Figma 設計稿與既有系統架構，找出規範衝突、遺漏及舊資料移轉風險，再由我逐頁確認與修正。</p>
             <div class="process-task">
               <h4>逐頁驗收項目</h4>
               <ul class="process-review-list">
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>功能與操作</strong><p>核對頁面各項功能、權限範圍及設定入口，確認沒有遺漏。</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>介面與狀態一致性</strong><p>確認總覽、細項、共用設定與說明文案反映相同的實際操作狀態。</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>例外與邊界情境</strong><p>檢查缺少權限、恢復權限、共用設定變動及未儲存離開等情況。</p></div></li>
-                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>設計稿與 SPEC</strong><p>交叉核對 SPEC、Figma 設計稿與既有頁面，確認規範是否有衝突或缺漏，釐清開發與驗收依據。</p></div></li>
+                <li><span class="process-check" aria-hidden="true">✓</span><div><strong>設計稿與 SPEC</strong><p>交叉核對 Confluence 規格、Figma 設計稿與既有系統架構，確認規範是否有衝突或缺漏，釐清開發與驗收依據。</p></div></li>
                 <li><span class="process-check" aria-hidden="true">✓</span><div><strong>舊資料移轉與相容性</strong><p>檢查既有角色、權限設定與舊資料能否對應新版規則，盤點可能無法直接移轉或需要額外處理的情境。</p></div></li>
               </ul>
             </div>
             <aside class="process-ai-box process-ai-expanded">
-              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 輔助｜規範一致性與移轉風險盤點</div>
-              <div class="ai-activity"><strong>規範衝突盤點</strong><p>交叉比對 SPEC、Figma 與實際既有頁面，協助標記操作邏輯不一致、規範相互衝突或未被涵蓋的情境。</p></div>
+              <div class="process-ai-box-label"><span aria-hidden="true">✳</span> AI 應用：交叉核對 Confluence、Figma 與既有系統架構，辨識規則衝突與資料移轉風險</div>
+              <div class="ai-activity"><strong>規範衝突盤點</strong><p>交叉核對 Confluence 規格、Figma 與既有系統架構，協助標記操作邏輯不一致、規範相互衝突或未被涵蓋的情境。</p></div>
               <div class="ai-activity"><strong>舊資料移轉風險</strong><p>協助盤點既有資料與權限設定是否能對應新版架構，找出可能無法直接移轉或需要額外處理的情況。</p></div>
             </aside>
             <div class="process-review-box"><span class="process-panel-stage">設計師驗收</span><h4>一週逐頁審查與修正</h4><p>由我確認 AI 標記的問題是否成立，逐頁核對共用規則、客製例外及移轉情境，修正後再交付 Figma 設計稿、各頁 SPEC 與驗收檢查項目。</p></div>
