@@ -662,3 +662,12 @@ html[lang="zh-Hant"] .practice-featured .practice-card h3 { font-size: clamp(21p
   .insight-list.insight-list-three { grid-template-columns: 1fr; }
   .insight-list.insight-list-three article { border-right: 0; }
 }
+
+.insight-rationale-list {
+  display: grid; gap: 11px; margin: 18px 0 0; padding-inline-start: 23px;
+  list-style: disc; color: var(--muted); font-size: 15px; line-height: 1.8;
+}
+.insight-rationale-list > li { min-width: 0; padding-inline-start: 3px; }
+.insight-rationale-list > li::marker { color: var(--accent-text); }
+.detail-card .insight-rationale-list { font-size: 14px; gap: 8px; margin-top: 7px; }
+@media (max-width: 650px) { .insight-rationale-list { margin-top: 14px; padding-inline-start: 19px; gap: 10px; } }
