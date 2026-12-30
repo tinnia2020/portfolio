@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="將複雜的獎勵規則轉化為清晰的領取體驗，並串聯前台操作與後台管理流程。">
+  <meta name="theme-color" content="#f9f9f7">
+  <title>會員獎勵錢包設計 — Tina Yu</title>
+  <link rel="stylesheet" href="../editorial.css?v=reward-wallet-1">
+  <script src="../script.js?v=insights-2" defer></script>
+</head>
+<body class="editorial-version editorial-case">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Tina Yu 首頁"><span class="logo-dot">✳</span><span>TINA YU<span class="wordmark-period">.</span></span></a>
+      <span class="header-role">產品設計師<br>台灣・台北</span>
+      <nav class="top-nav" aria-label="主導覽"><a href="index.html#work">作品</a><a href="index.html#practice">分享</a><a href="index.html#more-work">更多作品</a><a href="index.html#about">關於</a><a href="index.html#contact">聯絡 <span aria-hidden="true">↗</span></a></nav>
+    <nav class="language-switch" aria-label="語言切換"><a class="language-option" href="../reward-wallet.html" data-language-link="" hreflang="en" lang="en" aria-label="切換至英文">EN</a><span class="language-option language-current" aria-current="true" lang="zh-Hant">中文</span></nav></div>
+  </header>
+  <main class="shell case-main reward-case" id="main">
+    <div class="case-breadcrumb"><a href="index.html#work">← 返回所有作品</a><span>CASE FILE</span></div>
+    <div class="case-label">03 / 產品設計</div>
+    <div class="case-heading"><h1>會員獎勵錢包設計<span class="case-en-title">Reward Wallet Design</span></h1><p>將複雜的獎勵規則轉化為清晰的領取體驗，並串聯前台操作與後台管理流程。</p></div>
+    <div class="case-cover reward-cover"><button type="button" class="zoomable" aria-label="放大會員獎勵錢包設計"><img src="../assets/reward-wallet/cover-zh.webp" width="1600" height="900" alt="重新繪製的會員獎勵錢包桌面版與手機版介面"></button><div class="cover-caption"><span>會員獎勵錢包 / 去識別化重繪</span><span>點擊放大 ↗</span></div></div>
+    <dl class="case-meta"><div><dt>角色</dt><dd>UI/UX 設計師 · 合作設計</dd></div><div><dt>設計範圍</dt><dd>會員桌面與手機端 · 營運後台 · 報表</dd></div><div><dt>交付狀態</dt><dd>介面設計與開發規格</dd></div></dl>
+    <p class="reward-privacy-note">本案例所有介面皆為去識別化重繪，採通用品牌、示意活動與虛構點數資料，保留原設計的資訊結構與操作狀態。</p>
+    <section class="case-section" id="overview" aria-labelledby="overview-title">
+      <p class="section-index"><span class="index-dot"></span> 01 / 產品背景與需求</p>
+      <h2 id="overview-title">在同一個錢包理解不同獎勵規則</h2>
+      <p>會員獎勵錢包將多項獎勵活動集中至同一入口。每項活動包含參與資格、解鎖進度、領取期限與完成狀態，營運端也需要設定這些規則並追蹤獎勵異動。</p><div class="case-detail-grid"><article class="detail-card"><h3>會員端需求</h3><p>快速理解最高獎勵點數、目前可領取與鎖定中的點數，以及獎勵何時過期。</p></article><article class="detail-card"><h3>營運端需求</h3><p>設定活動條件、前台顯示內容與參與資格，確保桌面與手機端的操作邏輯一致。</p></article></div>
+    </section>
+    <section class="case-section" id="flow" aria-labelledby="flow-title">
+      <p class="section-index"><span class="index-dot"></span> 02 / 跨端功能流程</p>
+      <h2 id="flow-title">從營運活動設定到會員領取與紀錄</h2>
+      <p>將活動設定、會員操作與後續紀錄串接，讓獎勵狀態在不同介面中有一致的解讀方式。</p><ol class="reward-flow"><li><span class="reward-flow-role">營運端</span><h3>活動設定</h3><p>設定展示內容、參與資格與獎勵規則。</p></li><li><span class="reward-flow-role">會員端</span><h3>查看獎勵</h3><p>了解點數、條件及目前進度。</p></li><li><span class="reward-flow-role">系統</span><h3>解鎖獎勵</h3><p>符合條件後更新為可領取狀態。</p></li><li><span class="reward-flow-role">會員端</span><h3>領取獎勵</h3><p>個別領取或一鍵領取可領取獎勵。</p></li><li><span class="reward-flow-role">紀錄與報表</span><h3>查閱與追蹤</h3><p>將獎勵異動反映至會員紀錄與報表。</p></li></ol>
+    </section>
+    <section class="case-section" id="member-experience" aria-labelledby="member-experience-title">
+      <p class="section-index"><span class="index-dot"></span> 03 / 前台資訊架構與視覺設計</p>
+      <h2 id="member-experience-title">讓點數、進度與可執行操作清楚可見</h2>
+      <p>桌面版將點數總覽與使用說明放在上方，下方以卡片並列各項活動。手機版依相同資訊層級垂直排列，使用說明改為可展開區塊，並在頁首保留歷史紀錄入口。</p><div class="reward-view-grid"><figure class="case-figure "><button type="button" class="zoomable" aria-label="放大桌面獎勵錢包點數總覽與活動卡片"><img src="../assets/reward-wallet/desktop-zh.webp" width="1360" height="900" alt="桌面獎勵錢包點數總覽與活動卡片" loading="lazy"></button><figcaption>桌面版 · 同時查看點數總覽、使用說明及多項獎勵活動。</figcaption></figure><figure class="case-figure reward-mobile-view"><button type="button" class="zoomable" aria-label="放大手機獎勵錢包點數總覽與活動狀態"><img src="../assets/reward-wallet/mobile-zh.webp" width="430" height="932" alt="手機獎勵錢包點數總覽與活動狀態" loading="lazy"></button><figcaption>手機版 · 延續相同資訊層級，採單欄排列。</figcaption></figure></div><div class="case-detail-grid"><article class="detail-card"><h3>獎勵總覽</h3><p>凸顯最高獎勵點數，區分可領取與鎖定中點數，並用進度條輔助理解兩者的關係。</p></article><article class="detail-card"><h3>個別活動</h3><p>每張卡片呈現獎勵點數、條件進度與對應操作，可領取時會提供領取倒數。</p></article><article class="detail-card"><h3>彈性領取</h3><p>會員可選擇個別領取，或透過醒目的一鍵領取按鈕收取目前可領取的所有獎勵。</p></article><article class="detail-card"><h3>使用說明與紀錄</h3><p>在錢包中提供使用規則、情境說明與歷史紀錄入口，協助會員了解領取方式及紀錄。</p></article></div>
+    </section>
+    <section class="case-section" id="states-and-exceptions" aria-labelledby="states-and-exceptions-title">
+      <p class="section-index"><span class="index-dot"></span> 04 / 互動狀態與例外情境</p>
+      <h2 id="states-and-exceptions-title">兼顧會員操作狀態與後台例外情境</h2>
+      <p>錢包狀態對應會員在不同階段可以執行的操作，透過進度、按鈕狀態與回饋共同說明當前情況。</p><div class="reward-state-grid"><article class="reward-state-card progress"><h3>進行中</h3><div class="reward-state-demo"><span>條件進度 2 / 4</span><div class="reward-mini-bar" aria-hidden="true"><i style="width:50%"></i></div><div class="reward-mini-action">取消參與</div></div><p>未達成條件時顯示進度，並提供可使用的取消操作。</p></article><article class="reward-state-card ready"><h3>可領取</h3><div class="reward-state-demo"><span>條件進度 4 / 4</span><div class="reward-mini-bar" aria-hidden="true"><i style="width:100%"></i></div><div class="reward-mini-action">領取獎勵</div></div><p>達成條件後強調領取操作，並顯示剩餘領取時間。</p></article><article class="reward-state-card claimed"><h3>已領取</h3><div class="reward-state-demo"><span>獎勵已領取</span><div class="reward-mini-bar" aria-hidden="true"><i style="width:100%"></i></div><div class="reward-mini-action">已領取</div></div><p>顯示已完成狀態，避免再次領取。</p></article></div><div class="case-detail-grid"><article class="detail-card"><h3>二次確認</h3><p>對取消等操作提供二次確認，讓會員理解後續結果後再決定是否繼續。</p></article><article class="detail-card"><h3>成功與失敗</h3><p>提供清楚的領取成功與失敗回饋，區分領取失敗與已完成狀態，讓會員能確認目前情況。</p></article><article class="detail-card"><h3>活動完成與期限</h3><p>已領取卡片依活動規則暫時保留，超過預設保留期間後自列表移除。已過期獎勵於紀錄中呈現。</p></article><article class="detail-card"><h3>無可領取狀態</h3><p>目前無可領取獎勵時停用一鍵領取。活動全部移除後以空狀態文字說明。</p></article></div><h3 class="reward-subheading">後台活動設定與異常情境</h3><p>後台設計涵蓋新增、欄位填寫與驗證、錯誤狀態、編輯及複製，並依活動條件與角色權限調整可用欄位及操作。</p><figure class="case-figure "><button type="button" class="zoomable" aria-label="放大重新繪製的獎勵活動新增表單、語系切換及欄位錯誤提示"><img src="../assets/reward-wallet/admin-zh.webp" width="1360" height="1120" alt="重新繪製的獎勵活動新增表單、語系切換及欄位錯誤提示" loading="lazy"></button><figcaption>後台 · 通用重繪基本設定、多語系前台內容、參與資格、獎勵規則及欄位錯誤提示。</figcaption></figure><div class="case-detail-grid"><article class="detail-card"><h3>動態表單與多語系</h3><p>依相關性分組欄位，依獎勵類型調整欄位或表格，並考量不同語系的內容設定與換行。</p></article><article class="detail-card"><h3>編輯、複製與權限</h3><p>定義哪些活動狀態可編輯、複製時的欄位預設方式，以及不同角色權限下新增及操作列的顯示條件。</p></article></div>
+    </section>
+    <section class="case-section" id="delivery" aria-labelledby="delivery-title">
+      <p class="section-index"><span class="index-dot"></span> 05 / 開發規格與設計交付</p>
+      <h2 id="delivery-title">串接介面規格、開發驗收及獎勵紀錄</h2>
+      <p>設計交付內容涵蓋桌面與手機會員端、營運後台活動表單與權限、會員獎勵紀錄及相關報表調整，並提供前端開發元件指引與 QA 欄位驗收清單作為開發對齊依據。</p><div class="case-figure-grid reward-record-grid"><figure class="case-figure "><button type="button" class="zoomable" aria-label="放大重繪會員獎勵歷史紀錄與領取狀態"><img src="../assets/reward-wallet/history-zh.webp" width="1360" height="720" alt="重繪會員獎勵歷史紀錄與領取狀態" loading="lazy"></button><figcaption>會員紀錄 · 發放時間、領取時間、活動、點數及狀態。</figcaption></figure><figure class="case-figure "><button type="button" class="zoomable" aria-label="放大重繪營運交易報表，包含獎勵錢包分類篩選"><img src="../assets/reward-wallet/report-zh.webp" width="1360" height="760" alt="重繪營運交易報表，包含獎勵錢包分類篩選" loading="lazy"></button><figcaption>營運報表 · 獎勵錢包異動紀錄及交易分類篩選示意。</figcaption></figure></div><div class="case-detail-grid"><article class="detail-card"><h3>前端元件規範</h3><p>引用既有 UI 元件，整理操作狀態、響應式呈現與多語系行為。</p></article><article class="detail-card"><h3>QA 欄位驗收</h3><p>以欄位驗收清單作為必填、錯誤回饋與不同設定情境的測試依據。</p></article><article class="detail-card"><h3>獎勵異動與資料追蹤</h3><p>在會員交易紀錄與相關營運報表規劃獎勵錢包分類，部分報表定義及說明文字調整屬後續規劃項目。</p></article><article class="detail-card"><h3>設計交付狀態</h3><p>已整理介面設計及開發指引。實際開發進度、上線時程與商業成效尚待確認。</p></article></div>
+    </section>
+    <nav class="case-next" aria-label="其他作品"><a href="index.html#work"><span>← 所有作品</span>返回所有作品</a><a href="boomii.html"><span>下一個作品 →</span>Boomii AI 預約管理平台</a></nav>
+  </main>
+  <footer class="case-footer"><div class="shell"><span>© TINA YU · 作品集</span><a href="https://www.linkedin.com/in/yuwanting" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="index.html#contact">聯絡 ↗</a></div></footer>
+</body>
+</html>
