@@ -793,3 +793,17 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
   .topic-deck-info small { font-size: 12px; margin-top: 4px; }
   .topic-deck-open { grid-column: 2; font-size: 13px; margin-right: 0; }
 }
+
+/* Browse every design insight through the same horizontal interaction as More Work. */
+.practice-section .section-heading { align-items: flex-end; }
+.practice-featured.more-track { grid-template-columns: none; }
+.practice-track .practice-card { scroll-snap-align: start; min-width: 0; }
+.practice-track .practice-cover img { object-fit: contain; }
+.practice-track:focus-visible { outline-offset: 4px; }
+@media (max-width: 650px) {
+  .practice-section .section-heading { flex-wrap: wrap; }
+  .practice-track .practice-card > a { display: flex; flex-direction: column; }
+  .practice-track .practice-cover { display: block; border-right: 0; border-bottom: 1px solid var(--line); }
+  .practice-track .practice-cover img { width: 100%; height: auto; min-height: 0; aspect-ratio: 16/9; object-fit: contain; }
+  .practice-track .practice-card-info { padding: 15px; }
+}
