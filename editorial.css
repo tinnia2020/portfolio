@@ -604,6 +604,22 @@ html[lang="zh-Hant"] .practice-featured .practice-card h3 { font-size: clamp(21p
 .more-track .archive-card { min-width: 0; scroll-snap-align: start; }
 .more-track .archive-image { aspect-ratio: 1.6; }
 .more-track .archive-image img { height: 100%; width: 100%; object-fit: cover; }
+.archive-motion-card { position: relative; }
+.more-track .archive-motion-image { background: #c7aa72; }
+.more-track .archive-motion-image img { object-fit: contain; }
+.more-track .archive-link:hover .archive-motion-image img { transform: none; }
+.archive-motion-image video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+.archive-motion-card.has-motion-frame video { opacity: 1; }
+.archive-motion-toggle { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); background: white; color: var(--ink); cursor: pointer; }
+.archive-motion-toggle:hover, .archive-motion-toggle:focus-visible { background: var(--accent-text); color: white; }
+.archive-motion-toggle[hidden] { display: none; }
+.archive-motion-toggle svg { width: 21px; height: 21px; }
+.archive-motion-toggle .motion-icon-pause { display: none; }
+.archive-motion-toggle.is-playing .motion-icon-pause { display: block; }
+.archive-motion-toggle.is-playing .motion-icon-play { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .archive-motion-card.has-motion-frame video, .archive-motion-toggle { display: none; }
+}
 .more-track .archive-meta h3 { font-size: clamp(22px,2.4vw,30px); }
 .more-behance { display: inline-flex; margin-top: 19px; }
 .graphic-full-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px; }

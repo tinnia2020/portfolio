@@ -294,6 +294,69 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
   update();
 });
 
+// Play the real lobby recording only while its cover is visible.
+document.querySelectorAll('[data-motion-cover]').forEach(card => {
+  if (!('IntersectionObserver' in window)) return;
+  const video = card.querySelector('video');
+  const toggle = card.querySelector('[data-motion-toggle]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let manuallyPaused = false;
+  let unavailable = false;
+
+  video.muted = true;
+  video.defaultMuted = true;
+
+  function showPlaying(playing) {
+    toggle.classList.toggle('is-playing', playing);
+    const label = playing ? toggle.dataset.pauseLabel : toggle.dataset.playLabel;
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+
+  function shouldPlay() {
+    return visible && !document.hidden && !motion.matches && !manuallyPaused && !unavailable;
+  }
+
+  function updatePlayback() {
+    toggle.hidden = motion.matches || unavailable;
+    if (!shouldPlay()) {
+      video.pause();
+      showPlaying(false);
+      return;
+    }
+    if (!video.getAttribute('src')) video.src = video.dataset.motionSrc;
+    video.play().catch(() => showPlaying(false));
+  }
+
+  video.addEventListener('playing', () => {
+    if (!shouldPlay()) {
+      video.pause();
+      return;
+    }
+    card.classList.add('has-motion-frame');
+    showPlaying(true);
+  });
+  video.addEventListener('pause', () => showPlaying(false));
+  video.addEventListener('error', () => {
+    unavailable = true;
+    card.classList.remove('has-motion-frame');
+    updatePlayback();
+  });
+  toggle.addEventListener('click', () => {
+    manuallyPaused = !video.paused;
+    updatePlayback();
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+    updatePlayback();
+  }, { threshold: 0.35 });
+  observer.observe(video.parentElement);
+  motion.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  updatePlayback();
+});
+
 // A local-only illustration of Draw & Chat's color, brush and undo interactions.
 document.querySelectorAll('[data-draw-demo]').forEach(demo => {
   const canvas = demo.querySelector('canvas');
