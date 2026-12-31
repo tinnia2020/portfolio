@@ -3,13 +3,102 @@ const projectCards = document.querySelectorAll('.project-card');
 const filterStatus = document.querySelector('.filter-status');
 const isChinese = document.documentElement.lang.toLowerCase().startsWith('zh');
 
+const readingPositionKey = 'portfolio-language-position';
+const pendingReadingPosition = takeReadingPosition();
+
+function takeReadingPosition() {
+  let raw;
+  try {
+    raw = sessionStorage.getItem(readingPositionKey);
+    sessionStorage.removeItem(readingPositionKey);
+  } catch { /* Storage may be disabled for local previews. */ }
+  if (location.protocol === 'file:' && window.name.startsWith(`${readingPositionKey}:`)) {
+    raw = window.name.slice(readingPositionKey.length + 1);
+    window.name = '';
+  }
+  try {
+    const saved = JSON.parse(raw);
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (saved && saved.destination === location.href && Date.now() - saved.created < 120000 &&
+        (!navigation || navigation.type === 'navigate')) return saved;
+  } catch { /* Ignore missing or invalid state. */ }
+  return null;
+}
+
+function readingLine() {
+  const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+  return Math.min(innerHeight - 1, Math.max(0, headerBottom) + 28);
+}
+
+function readingRegions() {
+  const main = document.querySelector('main');
+  if (!main) return [];
+  return [...new Set([
+    ...main.children,
+    ...main.querySelectorAll('section, .topic-point, .topic-example, .game-process-block, .gameplay-walkthrough, .case-figure, .case-mobile-figure, .graphic-full-grid > article, .insight-list > article, .sb-card'),
+    ...document.querySelectorAll('body > footer')
+  ])].filter(element => !element.closest('[hidden]') && element.getBoundingClientRect().height > 0);
+}
+
+function regionAddress(element) {
+  const path = [];
+  for (let node = element; node && node !== document.body; node = node.parentElement) {
+    path.unshift(Array.from(node.parentElement.children).indexOf(node));
+  }
+  return { id: element.id, path, tag: element.tagName, classes: element.className };
+}
+
+function findRegion(address) {
+  if (!address) return null;
+  const byId = address.id && document.getElementById(address.id);
+  if (byId) return byId;
+  const element = address.path.reduce((node, index) => node?.children[index], document.body);
+  return element?.tagName === address.tag && element.className === address.classes ? element : null;
+}
+
+function captureReadingPosition(destination) {
+  const line = readingLine();
+  const regions = readingRegions().map(element => {
+    const box = element.getBoundingClientRect();
+    return { element, box, distance: Math.max(box.top - line, line - box.bottom, 0) };
+  });
+  regions.sort((a, b) => a.distance - b.distance || a.box.height - b.box.height);
+  const closest = regions[0];
+  let region = null;
+  if (closest && scrollY > 1) {
+    const offset = line - closest.box.top;
+    const progress = Math.max(0, Math.min(1, offset / closest.box.height));
+    region = { address: regionAddress(closest.element), progress, edgeOffset: offset - progress * closest.box.height };
+  }
+  const carousels = [...document.querySelectorAll('[data-carousel-track]')].map(track => {
+    const left = track.getBoundingClientRect().left;
+    const cards = [...track.children];
+    const nearest = cards.reduce((best, card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - left);
+      return distance < best.distance ? { index, distance } : best;
+    }, { index: 0, distance: Infinity });
+    return { id: track.id, index: nearest.index };
+  });
+  return {
+    destination, created: Date.now(), region,
+    pageProgress: scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight),
+    steps: [...document.querySelectorAll('[data-process] .process-tab[aria-selected="true"]')].map(tab => tab.id),
+    carousels
+  };
+}
+
 document.querySelectorAll('[data-language-link]').forEach(link => {
-  link.addEventListener('click', () => {
-    if (window.location.hash) {
-      const destination = new URL(link.href, window.location.href);
-      destination.hash = window.location.hash;
-      link.href = destination.href;
-    }
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || (link.target && link.target !== '_self')) return;
+    const destination = new URL(link.href, location.href);
+    if (destination.origin !== location.origin) return;
+    if (location.hash) destination.hash = location.hash;
+    link.href = destination.href;
+    const saved = JSON.stringify(captureReadingPosition(destination.href));
+    try { sessionStorage.setItem(readingPositionKey, saved); } catch { /* Local preview may lack storage. */ }
+    // File previews may give each document a separate storage area.
+    if (location.protocol === 'file:' && !window.name) window.name = `${readingPositionKey}:${saved}`;
   });
 });
 
@@ -43,6 +132,9 @@ document.querySelectorAll('[data-process]').forEach(process => {
       document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
     });
   }
+
+  const previousStep = tabs.find(tab => pendingReadingPosition?.steps.includes(tab.id));
+  if (previousStep) selectStep(previousStep);
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
@@ -300,6 +392,7 @@ document.querySelectorAll('[data-motion-cover]').forEach(card => {
   const video = card.querySelector('video');
   const toggle = card.querySelector('[data-motion-toggle]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lightbox = document.querySelector('dialog.lightbox');
   let visible = false;
   let manuallyPaused = false;
   let unavailable = false;
@@ -315,7 +408,7 @@ document.querySelectorAll('[data-motion-cover]').forEach(card => {
   }
 
   function shouldPlay() {
-    return visible && !document.hidden && !motion.matches && !manuallyPaused && !unavailable;
+    return visible && !document.hidden && !lightbox?.open && !motion.matches && !manuallyPaused && !unavailable;
   }
 
   function updatePlayback() {
@@ -354,7 +447,15 @@ document.querySelectorAll('[data-motion-cover]').forEach(card => {
   observer.observe(video.parentElement);
   motion.addEventListener('change', updatePlayback);
   document.addEventListener('visibilitychange', updatePlayback);
+  if (lightbox) new MutationObserver(updatePlayback).observe(lightbox, { attributes: true, attributeFilter: ['open'] });
   updatePlayback();
+});
+
+document.querySelectorAll('[data-gameplay-video]').forEach(video => {
+  const panel = video.closest('.process-panel');
+  if (!panel) return;
+  new MutationObserver(() => { if (panel.hidden) video.pause(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
 });
 
 // A local-only illustration of Draw & Chat's color, brush and undo interactions.
@@ -451,3 +552,55 @@ document.querySelectorAll('[data-draw-demo]').forEach(demo => {
   clear.addEventListener('click', () => { strokes.length = 0; activeStroke = null; activePointer = null; redraw(); });
   redraw();
 });
+
+// Finish a language change after the matching panels and carousel controls exist.
+if (pendingReadingPosition) {
+  const saved = pendingReadingPosition;
+  const interrupted = new AbortController();
+  for (const eventName of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+    window.addEventListener(eventName, () => interrupted.abort(), { once: true, passive: true, signal: interrupted.signal });
+  }
+
+  function restoreReadingPosition() {
+    if (interrupted.signal.aborted) return;
+    for (const carousel of saved.carousels) {
+      const track = document.getElementById(carousel.id);
+      const card = track?.children[carousel.index];
+      if (card) {
+        const left = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+        track.scrollTo({ left, behavior: 'instant' });
+      }
+    }
+    const region = saved.region && findRegion(saved.region.address);
+    const box = region?.getBoundingClientRect();
+    const fallback = saved.pageProgress * Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const top = box?.height
+      ? scrollY + box.top + box.height * saved.region.progress + saved.region.edgeOffset - readingLine()
+      : fallback;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  }
+
+  // Place the reader immediately, then account for images and fonts without animation.
+  restoreReadingPosition();
+  const region = saved.region && findRegion(saved.region.address);
+  const targetBottom = region?.getBoundingClientRect().bottom ?? innerHeight;
+  const unresolvedImages = [...document.images].filter(img => !img.complete && !img.closest('[hidden]') &&
+    !(img.hasAttribute('width') && img.hasAttribute('height')) && img.getBoundingClientRect().top < targetBottom);
+  const imageLoads = unresolvedImages.map(img => {
+    img.loading = 'eager';
+    return img.decode().catch(() => {});
+  });
+  const pageLoaded = document.readyState === 'complete' ? Promise.resolve()
+    : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+  let restoreTimeout;
+  Promise.race([
+    Promise.all([pageLoaded, document.fonts?.ready, ...imageLoads]),
+    new Promise(resolve => { restoreTimeout = setTimeout(resolve, 2000); })
+  ]).then(() => {
+    clearTimeout(restoreTimeout);
+    requestAnimationFrame(() => {
+      restoreReadingPosition();
+      interrupted.abort();
+    });
+  });
+}
