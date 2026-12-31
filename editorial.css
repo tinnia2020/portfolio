@@ -751,8 +751,8 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .topic-point p, .topic-point li { font-size: 15px; line-height: 1.65; color: var(--ink); }
 .topic-point p { margin: 0; }
 .topic-point > p, .topic-point > ul { max-width: 880px; min-width: 0; }
-.topic-point strong {
-  color: var(--ink); font-weight: 700;
+.topic-point strong, .text-highlight {
+  color: inherit; font-weight: inherit;
   background: linear-gradient(transparent 24%, #fce0d9 24%, #fce0d9 93%, transparent 93%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
