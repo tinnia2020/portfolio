@@ -74,6 +74,169 @@ document.querySelectorAll('[data-process]').forEach(process => {
   });
 });
 
+document.querySelectorAll('[data-ai-review]').forEach(demo => {
+  const panel = demo.closest('.process-panel');
+  const frame = demo.querySelector('.review-frame');
+  const controls = demo.querySelector('.review-controls');
+  const toggle = demo.querySelector('.review-toggle');
+  const replay = demo.querySelector('.review-replay');
+  const time = demo.querySelector('.review-time');
+  const progress = time.querySelector('progress');
+  const clock = time.querySelector('span');
+  const scenes = {
+    prompt: demo.querySelector('.review-prompt'),
+    response: demo.querySelector('.review-response'),
+    report: demo.querySelector('.review-report')
+  };
+  const pending = demo.querySelector('.review-pending');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 10000;
+  let elapsed = 0;
+  let frameRequest = null;
+  let previousTime = null;
+  let started = false;
+  let wantsPlayback = false;
+  let inView = false;
+
+  function render() {
+    const stage = elapsed < 3000 ? 'prompt'
+      : elapsed < 5000 ? 'response'
+      : elapsed < 7000 ? 'report'
+      : elapsed < 8100 ? 'focus-one'
+      : elapsed < 9200 ? 'focus-two' : 'complete';
+    const scene = stage === 'prompt' || stage === 'response' ? stage : 'report';
+    if (demo.dataset.stage !== stage) {
+      demo.dataset.stage = stage;
+      Object.entries(scenes).forEach(([name, element]) => {
+        element.setAttribute('aria-hidden', String(name !== scene));
+      });
+    }
+    const pendingHidden = String(stage !== 'complete');
+    if (pending.getAttribute('aria-hidden') !== pendingHidden) pending.setAttribute('aria-hidden', pendingHidden);
+    const seconds = Math.floor(elapsed / 1000);
+    if (progress.value !== seconds) {
+      progress.value = seconds;
+      clock.textContent = `00:${String(seconds).padStart(2, '0')} / 00:10`;
+    }
+  }
+
+  function updateControls() {
+    const complete = elapsed >= duration;
+    toggle.dataset.playing = String(wantsPlayback);
+    toggle.querySelector('span').textContent = wantsPlayback ? toggle.dataset.reviewPauseLabel : toggle.dataset.reviewPlayLabel;
+    toggle.disabled = complete;
+  }
+
+  function stopClock() {
+    if (frameRequest !== null) cancelAnimationFrame(frameRequest);
+    frameRequest = null;
+    previousTime = null;
+    demo.dataset.playing = 'false';
+  }
+
+  function canPlay() {
+    return wantsPlayback && !panel.hidden && !document.hidden && inView && !reducedMotion.matches;
+  }
+
+  function tick(now) {
+    frameRequest = null;
+    if (!canPlay()) {
+      stopClock();
+      return;
+    }
+    if (previousTime !== null) elapsed = Math.min(duration, elapsed + now - previousTime);
+    previousTime = now;
+    render();
+    if (elapsed >= duration) {
+      wantsPlayback = false;
+      stopClock();
+      updateControls();
+      return;
+    }
+    frameRequest = requestAnimationFrame(tick);
+  }
+
+  function syncPlayback() {
+    if (canPlay()) {
+      if (frameRequest === null) {
+        demo.dataset.playing = 'true';
+        frameRequest = requestAnimationFrame(tick);
+      }
+    } else {
+      stopClock();
+    }
+    updateControls();
+  }
+
+  function playFromStart() {
+    stopClock();
+    started = true;
+    elapsed = 0;
+    wantsPlayback = true;
+    render();
+    // Restart the send gesture even when Replay is pressed during the opening scene.
+    demo.querySelector('.review-send').getAnimations().forEach(animation => { animation.currentTime = 0; });
+    syncPlayback();
+  }
+
+  function finish() {
+    stopClock();
+    wantsPlayback = false;
+    elapsed = duration;
+    render();
+    updateControls();
+  }
+
+  function maybeAutoplay() {
+    if (!started && !panel.hidden && !document.hidden && inView && !reducedMotion.matches) {
+      playFromStart();
+    } else {
+      syncPlayback();
+    }
+  }
+
+  function configureMotion() {
+    controls.hidden = reducedMotion.matches;
+    time.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) {
+      finish();
+    } else if (!started) {
+      elapsed = 0;
+      render();
+      maybeAutoplay();
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    if (elapsed >= duration) return;
+    started = true;
+    wantsPlayback = !wantsPlayback;
+    syncPlayback();
+  });
+  replay.addEventListener('click', playFromStart);
+  document.addEventListener('visibilitychange', maybeAutoplay);
+  reducedMotion.addEventListener('change', configureMotion);
+
+  // Switching away from step 04 stops its playback and leaves the report ready to read.
+  new MutationObserver(() => {
+    if (panel.hidden) {
+      if (started) finish();
+      else stopClock();
+      inView = false;
+    } else {
+      maybeAutoplay();
+    }
+  }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+
+  const headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
+  new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.35;
+    maybeAutoplay();
+  }, { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: [0, 0.35] }).observe(frame);
+
+  configureMotion();
+});
+
 const zoomButtons = document.querySelectorAll('.zoomable');
 if (zoomButtons.length > 0) {
   const lightbox = document.createElement('dialog');
