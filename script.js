@@ -293,3 +293,98 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
   window.addEventListener('resize', update);
   update();
 });
+
+// A local-only illustration of Draw & Chat's color, brush and undo interactions.
+document.querySelectorAll('[data-draw-demo]').forEach(demo => {
+  const canvas = demo.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const colors = [...demo.querySelectorAll('.draw-color')];
+  const brush = demo.querySelector('[data-draw-brush]');
+  const size = demo.querySelector('[data-draw-size]');
+  const sizeOutput = demo.querySelector('[data-draw-size-output]');
+  const undo = demo.querySelector('[data-draw-undo]');
+  const clear = demo.querySelector('[data-draw-clear]');
+  let color = colors[0].dataset.color;
+  let activeStroke = null;
+  let activePointer = null;
+  const strokes = [];
+
+  function renderStroke(stroke) {
+    const { points } = stroke;
+    if (!points.length) return;
+    context.save();
+    context.strokeStyle = stroke.color;
+    context.fillStyle = stroke.color;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.lineWidth = stroke.brush === 'pencil' ? Math.max(1, stroke.size / 2) : stroke.size;
+    context.globalAlpha = stroke.brush === 'marker' ? 0.5 : stroke.brush === 'pencil' ? 0.75 : 1;
+    context.beginPath();
+    if (points.length === 1) {
+      context.arc(points[0].x, points[0].y, context.lineWidth / 2, 0, Math.PI * 2);
+      context.fill();
+    } else {
+      context.moveTo(points[0].x, points[0].y);
+      points.slice(1).forEach(point => context.lineTo(point.x, point.y));
+      context.stroke();
+    }
+    context.restore();
+  }
+
+  function redraw() {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    strokes.forEach(renderStroke);
+    if (activeStroke) renderStroke(activeStroke);
+    undo.disabled = !strokes.length;
+    clear.disabled = !strokes.length && !activeStroke;
+  }
+
+  function point(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) * canvas.width / rect.width,
+      y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+  }
+
+  function finishStroke() {
+    if (activeStroke) strokes.push(activeStroke);
+    activeStroke = null;
+    activePointer = null;
+    redraw();
+  }
+
+  colors.forEach(button => button.addEventListener('click', () => {
+    color = button.dataset.color;
+    colors.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  }));
+  size.addEventListener('input', () => { sizeOutput.value = size.value; });
+  canvas.addEventListener('pointerdown', event => {
+    if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    event.preventDefault();
+    activePointer = event.pointerId;
+    canvas.setPointerCapture(event.pointerId);
+    activeStroke = { color, brush: brush.value, size: Number(size.value), points: [point(event)] };
+    redraw();
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (event.pointerId !== activePointer || !activeStroke) return;
+    activeStroke.points.push(point(event));
+    redraw();
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => {
+    canvas.addEventListener(name, event => { if (event.pointerId === activePointer) finishStroke(); });
+  });
+  canvas.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || activeStroke) return;
+    event.preventDefault();
+    const y = 60 + (strokes.length % 5) * 42;
+    strokes.push({color, brush: brush.value, size: Number(size.value), points: [
+      {x: 55, y}, {x: 100, y: y - 14}, {x: 145, y: y + 14}, {x: 190, y}
+    ]});
+    redraw();
+  });
+  undo.addEventListener('click', () => { strokes.pop(); redraw(); });
+  clear.addEventListener('click', () => { strokes.length = 0; activeStroke = null; activePointer = null; redraw(); });
+  redraw();
+});

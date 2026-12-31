@@ -6,7 +6,7 @@
   <meta name="description" content="讀冊 TAAZE 收藏功能優化案例，透過問卷、易用性測試、訪談與原型驗證重新設計收藏及冊格子的使用體驗。">
   <meta name="theme-color" content="#f9f9f7">
   <title>讀冊 TAAZE 收藏功能優化 — Tina Yu</title>
-  <link rel="stylesheet" href="../editorial.css?v=case-highlights-1">
+  <link rel="stylesheet" href="../editorial.css?v=taaze-visual-1">
   <script src="../script.js?v=mono-icons-1" defer></script>
 </head>
 <body class="editorial-version editorial-case">
@@ -18,7 +18,7 @@
       <nav class="top-nav" aria-label="主導覽"><a href="index.html#work">作品</a><a href="index.html#more-work">更多作品</a><a href="index.html#practice">分享</a><a href="index.html#about">關於</a><a href="index.html#contact">聯絡 <span aria-hidden="true"><svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></nav>
     <nav class="language-switch" aria-label="語言切換"><a class="language-option" href="../taaze.html" data-language-link="" hreflang="en" lang="en" aria-label="切換至英文">EN</a><span class="language-option language-current" aria-current="true" lang="zh-Hant">中文</span></nav></div>
   </header>
-  <main class="shell case-main" id="main">
+  <main class="shell case-main taaze-case" id="main">
     <div class="case-breadcrumb"><a href="index.html#work"><svg class="site-icon site-icon--arrow-left" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回作品</a><span>設計案例</span></div>
     <div class="case-label">04 / 使用者研究</div>
     <div class="case-heading">
@@ -26,7 +26,7 @@
       <p>從收藏書籍的真實使用情境出發，透過使用者研究、易用性測試及原型驗證，改善收藏與個人書櫃的使用流程。</p>
     </div>
     <div class="case-cover">
-      <button type="button" class="zoomable" aria-label="放大讀冊 TAAZE 收藏功能設計概覽"><img src="../assets/taaze-cover.webp" width="2800" height="1382" alt="讀冊 TAAZE 收藏功能優化設計概覽"></button>
+      <button type="button" class="zoomable" aria-label="放大讀冊 TAAZE 收藏功能設計概覽"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-cover-zh-mobile.webp" width="850" height="981"><img src="../assets/taaze-editorial-cover-zh.webp" width="1800" height="1013" alt="讀冊 TAAZE 收藏功能優化設計概覽"></picture></button>
       <div class="cover-caption"><span>TAAZE / 收藏體驗</span><span>點擊放大 <svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></div>
     </div>
     <dl class="case-meta">
@@ -39,7 +39,7 @@
       <h2>挑戰｜收藏了書籍，卻不知道收藏在哪裡</h2>
       <p>讀冊網站的「冊格子」結合書籍收藏與社群功能，可以建立個人網路書櫃、分類書籍、撰寫書評及追蹤他人。專案初期，我們觀察到<mark class="text-highlight">收藏書籍與實際進入冊格子之間的連結不夠直覺</mark>。</p>
       <p>我們先梳理書籍資訊頁與冊格子之間的功能架構，找出<mark class="text-highlight">收藏、暫存清單等重複功能</mark>及入口上的問題，再透過使用者研究確認設計方向。</p>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大冊格子原有資訊架構"><img src="../assets/taaze-architecture.webp" width="2800" height="1545" alt="書籍資訊頁與冊格子的原有資訊架構及重複功能" loading="lazy"></button><figcaption>原有架構梳理，從書籍資訊頁的收藏、暫存功能追蹤到冊格子及個人書櫃。</figcaption></figure>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大冊格子原有資訊架構"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-architecture-zh-mobile.webp" width="850" height="2178"><img src="../assets/taaze-editorial-architecture-zh.webp" width="1800" height="1378" alt="書籍資訊頁與冊格子的原有資訊架構及重複功能" loading="lazy"></picture></button><figcaption>原有架構梳理，從書籍資訊頁的收藏、暫存功能追蹤到冊格子及個人書櫃。</figcaption></figure>
     </section>
 
     <section class="case-section">
@@ -50,7 +50,7 @@
         <div class="research-metric highlight"><strong>82%</strong><span>不知道冊格子的存在</span></div>
         <div class="research-metric"><strong>53%</strong><span>未曾在讀冊使用收藏功能</span></div>
       </div>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大 TAAZE 前期問卷結果"><img src="../assets/taaze-survey.webp" width="2800" height="1045" alt="105 份問卷中 78% 使用電腦版網頁、53% 未使用收藏功能、82% 不知道冊格子的存在" loading="lazy"></button><figcaption>前期問卷的主要發現，支持後續針對收藏入口及冊格子操作流程進行研究。</figcaption></figure>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大 TAAZE 前期問卷結果"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-survey-zh-mobile.webp" width="850" height="1413"><img src="../assets/taaze-editorial-survey-zh.webp" width="1800" height="1066" alt="105 份問卷中 78% 使用電腦版網頁、53% 未使用收藏功能、82% 不知道冊格子的存在" loading="lazy"></picture></button><figcaption>前期問卷的主要發現，支持後續針對收藏入口及冊格子操作流程進行研究。</figcaption></figure>
     </section>
 
     <section class="case-section">
@@ -62,7 +62,7 @@
         <article class="detail-card"><span class="detail-number">03 / 訪談</span><h3>測後訪談</h3><p>了解受測者對收藏與暫存的理解、冊格子的認知及操作時遇到的困惑。</p></article>
         <article class="detail-card"><span class="detail-number">04 / 研究洞察</span><h3>歸納實際痛點</h3><p>收藏與冊格子的關聯性不清楚、<mark class="text-highlight">書籍資訊架構不符合認知</mark>，以及冊格子頁面複雜。</p></article>
       </div>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大讀冊問題及需求整理"><img src="../assets/taaze-insights.webp" width="2800" height="1105" alt="讀冊收藏與冊格子連結度低、書籍資訊架構與認知不同、冊格子頁面混亂的三項痛點" loading="lazy"></button><figcaption>根據研究結果，整理三項核心痛點及對應的設計目標。</figcaption></figure>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大讀冊問題及需求整理"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-insights-zh-mobile.webp" width="850" height="2029"><img src="../assets/taaze-editorial-insights-zh.webp" width="1800" height="1165" alt="讀冊收藏與冊格子連結度低、書籍資訊架構與認知不同、冊格子頁面混亂的三項痛點" loading="lazy"></picture></button><figcaption>根據研究結果，整理三項核心痛點及對應的設計目標。</figcaption></figure>
     </section>
 
     <section class="case-section">
@@ -73,17 +73,17 @@
         <article class="detail-card"><span class="detail-number">03</span><h3>重整冊格子頁面</h3><p>整理書籍、徵求中、二手商店及評論等主要內容，將書籍分類改為<mark class="text-highlight">易於辨識的圖像呈現</mark>。</p></article>
         <article class="detail-card"><span class="detail-number">04</span><h3>設計收藏後的下一步</h3><p><mark class="text-highlight">收藏時可直接選擇或建立分類</mark>，完成後透過介面清楚引導至冊格子查看收藏。</p></article>
       </div>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大收藏功能 UI Flow"><img src="../assets/taaze-flow.webp" width="2800" height="1188" alt="讀冊收藏功能的 UI Flow 流程圖" loading="lazy"></button><figcaption>UI Flow — 將收藏、分類、查找書籍及返回書櫃的互動串接為完整流程。</figcaption></figure>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大收藏功能 UI Flow"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-flow-zh-mobile.webp" width="850" height="2387"><img src="../assets/taaze-editorial-flow-zh.webp" width="1800" height="1060" alt="讀冊收藏功能的 UI Flow 流程圖" loading="lazy"></picture></button><figcaption>UI Flow — 將收藏、分類、查找書籍及返回書櫃的互動串接為完整流程。</figcaption></figure>
     </section>
 
     <section class="case-section">
       <h2>改版前後｜從書籍資訊頁到個人書櫃</h2>
       <p>保留冊格子的產品名稱與既有定位，透過主要操作的視覺層級、明確的收藏文案及分類介面，改善功能的可發現性。</p>
       <div class="case-figure-grid">
-        <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大書籍資訊頁改版前後"><img src="../assets/taaze-before-after-books.webp" width="2800" height="1540" alt="TAAZE 書籍資訊頁原版與新版設計對照" loading="lazy"></button><figcaption>書籍資訊頁 — 合併收藏與暫存、簡化按鈕層級，並提供直接收藏分類的操作。</figcaption></figure>
-        <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大冊格子個人主頁改版前後"><img src="../assets/taaze-before-after-shelf.webp" width="2800" height="1500" alt="TAAZE 冊格子個人主頁原版與新版設計對照" loading="lazy"></button><figcaption>冊格子個人主頁 — 重整資訊區塊及通知入口，並用圖片呈現收藏分類。</figcaption></figure>
+        <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大書籍資訊頁改版前後"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-before-after-books-zh-mobile.webp" width="850" height="2362"><img src="../assets/taaze-editorial-before-after-books-zh.webp" width="1800" height="1445" alt="TAAZE 書籍資訊頁原版與新版設計對照" loading="lazy"></picture></button><figcaption>書籍資訊頁 — 合併收藏與暫存、簡化按鈕層級，並提供直接收藏分類的操作。</figcaption></figure>
+        <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大冊格子個人主頁改版前後"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-before-after-shelf-zh-mobile.webp" width="850" height="2362"><img src="../assets/taaze-editorial-before-after-shelf-zh.webp" width="1800" height="1429" alt="TAAZE 冊格子個人主頁原版與新版設計對照" loading="lazy"></picture></button><figcaption>冊格子個人主頁 — 重整資訊區塊及通知入口，並用圖片呈現收藏分類。</figcaption></figure>
       </div>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大收藏功能完整設計提案"><img src="../assets/taaze-proposal.webp" width="2800" height="1880" alt="改版後書籍資訊頁、收藏視窗及個人書櫃的設計提案" loading="lazy"></button><figcaption>設計提案 — 從書籍資訊頁開始，引導使用者收藏至冊格子並管理自己的書櫃。</figcaption></figure>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大收藏功能完整設計提案"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-proposal-zh-mobile.webp" width="850" height="2582"><img src="../assets/taaze-editorial-proposal-zh.webp" width="1800" height="1067" alt="改版後書籍資訊頁、收藏視窗及個人書櫃的設計提案" loading="lazy"></picture></button><figcaption>設計提案 — 從書籍資訊頁開始，引導使用者收藏至冊格子並管理自己的書櫃。</figcaption></figure>
     </section>
 
     <section class="case-section" id="validation">
@@ -94,7 +94,7 @@
         <article class="research-result"><h3>平均任務完成時間</h3><div class="result-numbers"><span class="result-before">6<small> 分</small></span><span class="result-arrow"><svg class="site-icon site-icon--arrow-right" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="site-icon-label"> 至 </span></span><span class="result-after">約 2<small> 分</small></span></div><div class="result-row"><span>原版</span><div class="result-track"><span class="result-bar" style="--result-width:100%"></span></div><strong>6 分</strong></div><div class="result-row after"><span>新版原型</span><div class="result-track"><span class="result-bar" style="--result-width:35%"></span></div><strong>約 2 分</strong></div></article>
       </div>
       <p class="research-note">原版測試為 7 位使用者，新版原型測試為<mark class="text-highlight">另外 6 位使用者</mark>。以上為自主專案的易用性測試結果，兩輪採用相同任務及測試方法。</p>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大新版易用性測試報告"><img src="../assets/taaze-validation.webp" width="2800" height="1195" alt="新版原型四項任務平均完成時間約兩分鐘，SUS 分數從原版 29 提升至新版 89 的測試圖表" loading="lazy"></button><figcaption>專案原始驗證圖表與測後訪談歸納。</figcaption></figure>
+      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大新版易用性測試報告"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-validation-zh-mobile.webp" width="850" height="1651"><img src="../assets/taaze-editorial-validation-zh.webp" width="1800" height="1205" alt="新版原型四項任務平均完成時間約兩分鐘，SUS 分數從原版 29 提升至新版 89 的測試圖表" loading="lazy"></picture></button><figcaption>依專案原始驗證結果與測後訪談摘錄重新繪製。</figcaption></figure>
     </section>
     <aside class="case-callout"><strong>設計成果</strong><p class="case-highlight-copy">透過使用者研究建立設計方向，重新串連收藏、分類與個人書櫃的操作流程。新版原型測試呈現<mark class="text-highlight">更短的平均任務完成時間</mark>與<mark class="text-highlight">更高的易用性分數</mark>。</p></aside>
     <section class="case-section">
