@@ -6,7 +6,7 @@
   <meta name="description" content="TAAZE collection experience redesign, using surveys, usability testing, interviews, and prototype validation to improve book collection and personal bookshelf workflows.">
   <meta name="theme-color" content="#f9f9f7">
   <title>TAAZE Collection Redesign — Tina Yu</title>
-  <link rel="stylesheet" href="editorial.css?v=mono-icons-1">
+  <link rel="stylesheet" href="editorial.css?v=case-highlights-1">
   <script src="script.js?v=mono-icons-1" defer></script>
 </head>
 <body class="editorial-version editorial-case">
@@ -37,14 +37,14 @@
 
     <section class="case-section">
       <h2>The challenge: Where do saved books go?</h2>
-      <p>TAAZE's personal bookshelf combines book collecting and social features, allowing users to classify books, write reviews, and follow others. Early in the project, we observed that the connection between saving a book and finding it on the bookshelf was unclear.</p>
-      <p>We mapped the feature structure of the book detail page and personal bookshelf, identified overlapping save and temporary-list functions and navigation problems, then used research to validate the design direction.</p>
+      <p>TAAZE's personal bookshelf combines book collecting and social features, allowing users to classify books, write reviews, and follow others. Early in the project, we observed that the <mark class="text-highlight">connection between saving a book and finding it on the bookshelf was unclear</mark>.</p>
+      <p>We mapped the feature structure of the book detail page and personal bookshelf, identified <mark class="text-highlight">overlapping save and temporary-list functions</mark> and navigation problems, then used research to validate the design direction.</p>
       <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the original bookshelf information architecture"><img src="assets/taaze-architecture.webp" width="2800" height="1545" alt="Original information architecture of the book detail page and personal bookshelf with overlapping features" loading="lazy"></button><figcaption>Mapping the existing architecture, following save and temporary-list actions from the book detail page to the personal bookshelf.</figcaption></figure>
     </section>
 
     <section class="case-section">
       <h2>User research: Understanding why collection features were hard to use</h2>
-      <p>We collected 105 valid survey responses from participants aged 18–40 to understand their reading and browsing habits and awareness of the collection and personal bookshelf features.</p>
+      <p>We collected 105 valid survey responses from participants aged 18–40 to understand their reading and browsing habits and <mark class="text-highlight">awareness of the collection and personal bookshelf features</mark>.</p>
       <div class="research-metrics" aria-label="Key survey findings">
         <div class="research-metric"><strong>105<small> responses</small></strong><span>Valid survey responses</span></div>
         <div class="research-metric highlight"><strong>82%</strong><span>Were unaware of the personal bookshelf</span></div>
@@ -55,12 +55,12 @@
 
     <section class="case-section">
       <h2>Usability testing: Identifying issues through observed behavior</h2>
-      <p>We recruited seven existing TAAZE users and conducted remote usability testing via Google Meet, observing how they completed scenario-based tasks on the existing website.</p>
+      <p>We recruited <mark class="text-highlight">seven existing TAAZE users</mark> and conducted remote usability testing via Google Meet, observing how they completed scenario-based tasks on the existing website.</p>
       <div class="case-detail-grid">
         <article class="detail-card"><span class="detail-number">01 / TASK</span><h3>Task-based testing</h3><p>Participants followed task instructions to save and categorize books, find saved books, view reviews, and follow other users.</p></article>
         <article class="detail-card"><span class="detail-number">02 / SUS</span><h3>Post-test usability questionnaire</h3><p>We used the System Usability Scale (SUS) to assess participants' perceived usability of the existing website.</p></article>
         <article class="detail-card"><span class="detail-number">03 / INTERVIEW</span><h3>Post-test interviews</h3><p>We explored participants' understanding of saving and temporary lists, awareness of the personal bookshelf, and confusion during their tasks.</p></article>
-        <article class="detail-card"><span class="detail-number">04 / INSIGHT</span><h3>Synthesize pain points</h3><p>The relationship between collections and the bookshelf was unclear, book information did not match users' mental models, and the bookshelf interface was cluttered.</p></article>
+        <article class="detail-card"><span class="detail-number">04 / INSIGHT</span><h3>Synthesize pain points</h3><p>The relationship between collections and the bookshelf was unclear, <mark class="text-highlight">book information did not match users' mental models</mark>, and the bookshelf interface was cluttered.</p></article>
       </div>
       <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the TAAZE problem and requirements analysis"><img src="assets/taaze-insights.webp" width="2800" height="1105" alt="Three TAAZE pain points: unclear connection between collection and bookshelf, book information architecture that differs from user expectations, and a cluttered bookshelf" loading="lazy"></button><figcaption>Three core pain points and corresponding design goals identified through research.</figcaption></figure>
     </section>
@@ -68,10 +68,10 @@
     <section class="case-section">
       <h2>Design strategy: Connect saving, categorizing, and the personal bookshelf</h2>
       <div class="case-detail-grid">
-        <article class="detail-card"><span class="detail-number">01</span><h3>Consolidate overlapping collection features</h3><p>Combine temporary lists and favorites into a unified collection action, with clear language and interface cues that guide users to their bookshelf.</p></article>
+        <article class="detail-card"><span class="detail-number">01</span><h3>Consolidate overlapping collection features</h3><p>Combine temporary lists and favorites into a <mark class="text-highlight">unified collection action</mark>, with clear language and interface cues that guide users to their bookshelf.</p></article>
         <article class="detail-card"><span class="detail-number">02</span><h3>Reorganize the book information hierarchy</h3><p>Distinguish primary and secondary actions and information, helping users find collection and purchase entry points more quickly.</p></article>
-        <article class="detail-card"><span class="detail-number">03</span><h3>Restructure the personal bookshelf</h3><p>Organize books, wanted items, secondhand store listings, and reviews, and introduce visual book categories for easier recognition.</p></article>
-        <article class="detail-card"><span class="detail-number">04</span><h3>Design the next step after saving</h3><p>Allow users to select or create a category while saving a book, then provide a clear path to find the collection on their bookshelf.</p></article>
+        <article class="detail-card"><span class="detail-number">03</span><h3>Restructure the personal bookshelf</h3><p>Organize books, wanted items, secondhand store listings, and reviews, and introduce <mark class="text-highlight">visual book categories</mark> for easier recognition.</p></article>
+        <article class="detail-card"><span class="detail-number">04</span><h3>Design the next step after saving</h3><p>Allow users to <mark class="text-highlight">select or create a category while saving a book</mark>, then provide a clear path to find the collection on their bookshelf.</p></article>
       </div>
       <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the collection UI flow"><img src="assets/taaze-flow.webp" width="2800" height="1188" alt="TAAZE collection experience user interface flow" loading="lazy"></button><figcaption>UI flow — connecting saving, categorizing, finding books, and returning to the bookshelf.</figcaption></figure>
     </section>
@@ -88,15 +88,15 @@
 
     <section class="case-section" id="validation">
       <h2>Prototype validation: Evaluate the results with data</h2>
-      <p>After completing the redesigned prototype, we recruited six additional existing TAAZE users to perform the same tasks using the same usability testing method, assessing the efficiency and perceived usability of the new experience.</p>
+      <p>After completing the redesigned prototype, we recruited six additional existing TAAZE users to perform the <mark class="text-highlight">same tasks using the same usability testing method</mark>, assessing the efficiency and perceived usability of the new experience.</p>
       <div class="research-results" aria-label="Usability testing results for the original and redesigned versions">
         <article class="research-result"><h3>SUS usability score</h3><div class="result-numbers"><span class="result-before">29</span><span class="result-arrow"><svg class="site-icon site-icon--arrow-right" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="site-icon-label"> to </span></span><span class="result-after">89</span></div><div class="result-row"><span>Original</span><div class="result-track"><span class="result-bar" style="--result-width:29%"></span></div><strong>29</strong></div><div class="result-row after"><span>New prototype</span><div class="result-track"><span class="result-bar" style="--result-width:89%"></span></div><strong>89</strong></div></article>
         <article class="research-result"><h3>Average task completion time</h3><div class="result-numbers"><span class="result-before">6<small> min</small></span><span class="result-arrow"><svg class="site-icon site-icon--arrow-right" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="site-icon-label"> to </span></span><span class="result-after">~2<small> min</small></span></div><div class="result-row"><span>Original</span><div class="result-track"><span class="result-bar" style="--result-width:100%"></span></div><strong>6 min</strong></div><div class="result-row after"><span>New prototype</span><div class="result-track"><span class="result-bar" style="--result-width:35%"></span></div><strong>~2 min</strong></div></article>
       </div>
-      <p class="research-note">The original test included seven users, and the redesigned prototype test included six different users. Both rounds used the same tasks and testing method as part of this independent design project.</p>
+      <p class="research-note">The original test included seven users, and the redesigned prototype test included <mark class="text-highlight">six different users</mark>. Both rounds used the same tasks and testing method as part of this independent design project.</p>
       <figure class="case-figure"><button type="button" class="zoomable" aria-label="Enlarge the redesigned prototype usability testing report"><img src="assets/taaze-validation.webp" width="2800" height="1195" alt="The redesigned prototype's four tasks averaged approximately two minutes in total, and the SUS score increased from 29 for the original version to 89 for the prototype" loading="lazy"></button><figcaption>Original prototype validation chart and summarized post-test interview observations.</figcaption></figure>
     </section>
-    <aside class="case-callout"><strong>Design outcome</strong><p>User research informed the redesign, reconnecting book collection, categorization, and personal bookshelf workflows. Prototype testing showed shorter average task completion times and a higher perceived usability score.</p></aside>
+    <aside class="case-callout"><strong>Design outcome</strong><p class="case-highlight-copy">User research informed the redesign, reconnecting book collection, categorization, and personal bookshelf workflows. Prototype testing showed <mark class="text-highlight">shorter average task completion times</mark> and a <mark class="text-highlight">higher perceived usability score</mark>.</p></aside>
     <section class="case-section">
       <h2>Full case study and interactive prototype</h2>
       <p>Collaborators — Jau-Min Wu and Yuan-Hsin Liang.</p>
