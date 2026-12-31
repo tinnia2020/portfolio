@@ -12,7 +12,7 @@
 .ds-process h3 { font-size: 19px; line-height: 1.35; margin: 0 0 5px; }
 .ds-process p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
 .ds-comparison-block { margin-top: 34px; padding-top: 29px; border-top: 1px solid var(--line); }
-.ds-comparison-block > h3 { font-size: clamp(22px, 2.4vw, 29px); font-weight: 650; line-height: 1.35; letter-spacing: -.02em; margin: 0 0 10px; }
+.ds-comparison-block > h3, #next-generation > h2 { font-size: clamp(22px, 2.4vw, 29px); font-weight: 650; line-height: 1.35; letter-spacing: -.02em; margin: 0 0 10px; }
 .ds-comparison-block > p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
 .ds-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .ds-specimen { margin: 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); background: white; }
@@ -183,12 +183,14 @@
 .ds-case-examples > .ds-comparison-block > h4 { font-size: clamp(19px,2vw,24px); font-weight: 650; margin: 0 0 10px; }
 @media (max-width: 760px) { .ds-case-three { grid-template-columns: 1fr; } .ds-research-cta { align-items: flex-start; flex-direction: column; gap: 12px; } .ds-research-cta .button { max-width: 100%; } }
 
-/* Keep the final case decision link and project navigation visually connected. */
+/* Keep the decision link, next-generation plan and project navigation compact. */
 .design-system-case #refactoring-strategy { margin-bottom: 28px; }
 .design-system-case #refactoring-strategy > #design-decisions { margin-top: 18px; }
-.design-system-case #refactoring-strategy + .case-next { border-bottom: 0; padding: 20px 0; }
+.design-system-case #next-generation { margin: 0 0 28px; padding-top: 24px; }
+.design-system-case #next-generation + .case-next { border-bottom: 0; padding: 20px 0; }
 @media (max-width: 560px) {
   .design-system-case #refactoring-strategy { margin-bottom: 22px; }
   .design-system-case #refactoring-strategy > #design-decisions { margin-top: 16px; }
-  .design-system-case #refactoring-strategy + .case-next { padding: 16px 0; }
+  .design-system-case #next-generation { margin-bottom: 22px; padding-top: 20px; }
+  .design-system-case #next-generation + .case-next { padding: 16px 0; }
 }
