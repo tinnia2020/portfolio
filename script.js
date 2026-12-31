@@ -453,8 +453,7 @@ document.querySelectorAll('[data-motion-cover]').forEach(card => {
 
 document.querySelectorAll('[data-gameplay-video]').forEach(video => {
   const panel = video.closest('.process-panel');
-  if (!panel) return;
-  new MutationObserver(() => { if (panel.hidden) video.pause(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  if (panel) new MutationObserver(() => { if (panel.hidden) video.pause(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
 });
 

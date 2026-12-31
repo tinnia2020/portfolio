@@ -1086,9 +1086,15 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .game-mode-card p, .game-key-list li { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
 .game-mode-card small { display: block; color: var(--accent-text); font-size: 11px; margin-top: 9px; font-weight: 650; }
 .game-figure-note { color: var(--muted); font-size: 12px; margin: 10px 0 0; line-height: 1.6; }
+.game-art-reference { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 13px 0 0; overflow-wrap: anywhere; }
+.game-art-reference > span { color: var(--ink); font-weight: 650; margin-right: 5px; }
+.game-art-reference a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.game-art-reference > small { font-size: inherit; color: var(--muted); }
 .game-evidence-figure { margin: 18px 0 0; border: 1px solid var(--line); background: white; min-width: 0; }
 .game-evidence-figure img { width: 100%; height: auto; object-fit: contain; }
 .game-evidence-figure figcaption { color: var(--muted); font-size: 12px; line-height: 1.6; padding: 9px 11px; }
+.gameplay-overview { max-width: 992px; margin: 24px auto 0; }
+.gameplay-overview > h3 { font-size: 17px; line-height: 1.45; margin: 0 0 12px; font-weight: 700; }
 .gameplay-walkthrough { margin: 0; border: 1px solid var(--line); background: white; overflow: hidden; }
 .gameplay-walkthrough video { display: block; width: 100%; height: auto; aspect-ratio: 1538 / 848; object-fit: contain; background: #191919; }
 .gameplay-walkthrough figcaption { color: var(--muted); font-size: 12px; line-height: 1.6; padding: 9px 11px; }
