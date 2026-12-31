@@ -2,6 +2,12 @@ const filters = document.querySelectorAll('.filter');
 const projectCards = document.querySelectorAll('.project-card');
 const filterStatus = document.querySelector('.filter-status');
 const isChinese = document.documentElement.lang.toLowerCase().startsWith('zh');
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader && 'ResizeObserver' in window) {
+  const updateHeaderOffset = () => document.documentElement.style.setProperty('--header-offset', `${siteHeader.offsetHeight + 16}px`);
+  updateHeaderOffset();
+  new ResizeObserver(updateHeaderOffset).observe(siteHeader);
+}
 
 const readingPositionKey = 'portfolio-language-position';
 const pendingReadingPosition = takeReadingPosition();
@@ -95,10 +101,22 @@ document.querySelectorAll('[data-language-link]').forEach(link => {
     if (destination.origin !== location.origin) return;
     if (location.hash) destination.hash = location.hash;
     link.href = destination.href;
-    const saved = JSON.stringify(captureReadingPosition(destination.href));
-    try { sessionStorage.setItem(readingPositionKey, saved); } catch { /* Local preview may lack storage. */ }
+    // Carry the fragment separately so the browser cannot jump to its old anchor
+    // while the corresponding language page is restoring the reader's position.
+    const navigation = new URL(destination.href);
+    navigation.hash = '';
+    const saved = JSON.stringify({ ...captureReadingPosition(navigation.href), destinationHash: destination.hash });
+    let stored = false;
+    try { sessionStorage.setItem(readingPositionKey, saved); stored = true; } catch { /* Local preview may lack storage. */ }
     // File previews may give each document a separate storage area.
-    if (location.protocol === 'file:' && !window.name) window.name = `${readingPositionKey}:${saved}`;
+    if (location.protocol === 'file:' && !window.name) {
+      window.name = `${readingPositionKey}:${saved}`;
+      stored = true;
+    }
+    if (stored) {
+      event.preventDefault();
+      location.assign(navigation.href);
+    }
   });
 });
 
@@ -135,6 +153,23 @@ document.querySelectorAll('[data-process]').forEach(process => {
 
   const previousStep = tabs.find(tab => pendingReadingPosition?.steps.includes(tab.id));
   if (previousStep) selectStep(previousStep);
+
+  function openAnchoredStep() {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const anchor = document.getElementById(id);
+    const panel = anchor?.closest('.process-panel');
+    if (!panel || !process.contains(panel)) return;
+    const tab = tabs.find(item => item.getAttribute('aria-controls') === panel.id);
+    if (!tab) return;
+    const wasHidden = panel.hidden;
+    selectStep(tab);
+    if (wasHidden) requestAnimationFrame(() => anchor.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+
+  if (!pendingReadingPosition) openAnchoredStep();
+  window.addEventListener('hashchange', openAnchoredStep);
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
@@ -598,6 +633,12 @@ if (pendingReadingPosition) {
   ]).then(() => {
     clearTimeout(restoreTimeout);
     requestAnimationFrame(() => {
+      if (saved.destinationHash) {
+        const destination = new URL(location.href);
+        destination.hash = saved.destinationHash;
+        // Replace the URL without fragment navigation or a second history entry.
+        try { history.replaceState(history.state, '', destination.href); } catch { /* Keep local file navigation usable. */ }
+      }
       restoreReadingPosition();
       interrupted.abort();
     });

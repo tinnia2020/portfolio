@@ -316,6 +316,9 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
 .case-next { border-color: var(--line); }
 .case-next a { font-family: var(--display); font-weight: 550; font-size: 25px; }
 .case-next a:hover { color: var(--accent-text); }
+.project-next { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.project-next a { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 430px) { .project-next { gap: 12px; } }
 .topic-related-case { margin-top: 16px; font-size: 13px; }
 .topic-next { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 .topic-next a { min-width: 0; overflow-wrap: anywhere; }
@@ -1002,6 +1005,58 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .boomii-social-copy p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
 .boomii-social-copy > span { display: block; font-size: 12px; font-weight: 650; color: var(--accent-text); margin-top: auto; }
 .boomii-social-card a:hover h3 { color: var(--accent-text); }
+.boomii-contribution-process .process-tab { min-height: 0; }
+.boomii-contribution-process .process-tab-copy strong { line-height: 1.32; }
+.boomii-process-panel { container-type: inline-size; }
+.boomii-detail-block { margin-top: 26px; scroll-margin-top: 14px; min-width: 0; }
+.boomii-detail-block > h4 { font-size: 18px; line-height: 1.4; margin: 0 0 10px; font-weight: 700; }
+.boomii-detail-block > h4:not(:first-child) { margin-top: 22px; }
+.boomii-detail-block > p { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+.boomii-process-panel .boomii-evidence { margin-top: 12px; }
+.boomii-process-panel .boomii-social-grid { margin-top: 13px; }
+.boomii-booking-flow { display: grid; grid-template-columns: minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr); gap: 8px; align-items: start; }
+.boomii-booking-stage { min-width: 0; }
+.boomii-booking-stage-label { display: flex; gap: 6px; align-items: baseline; font-size: 12px; line-height: 1.4; color: var(--ink); margin-bottom: 8px; }
+.boomii-booking-stage-label > span { color: var(--accent-text); font-weight: 650; }
+.boomii-booking-phone { border: 1px solid #dde2ec; background: #f5f6fb; border-radius: 17px; padding: 9px; color: #202431; display: grid; gap: 6px; min-width: 0; min-height: 253px; }
+.boomii-booking-top { display: flex; gap: 5px; align-items: center; font-size: 11px; }
+.boomii-booking-top i { display: block; width: 25px; height: 25px; border-radius: 50%; background: #e9edff; flex: 0 0 auto; }
+.boomii-booking-phone h5 { font-size: 12px; font-weight: 750; margin: 4px 0 0; }
+.boomii-booking-service { border: 1px solid #dde2ec; border-radius: 9px; background: white; padding: 7px; display: flex; gap: 3px 5px; flex-wrap: wrap; align-items: baseline; font-size: 10px; }
+.boomii-booking-service b { width: 100%; font-size: 11px; }
+.boomii-booking-service.selected { border-color: #2345f5; background: #e9edff; }
+.boomii-booking-dates, .boomii-booking-times { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; }
+.boomii-booking-times { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.boomii-booking-dates > span, .boomii-booking-times > span { display: grid; place-items: center; min-height: 24px; border: 1px solid #dde2ec; border-radius: 5px; background: white; font-size: 9px; white-space: nowrap; }
+.boomii-booking-dates .selected, .boomii-booking-times .selected { background: #2345f5; border-color: #2345f5; color: white; }
+.boomii-booking-summary { border: 1px solid #dde2ec; background: white; border-radius: 9px; padding: 8px; display: grid; gap: 5px; font-size: 11px; }
+.boomii-booking-notice { font-size: 10px; color: #555f73; }
+.boomii-booking-bottom { align-self: end; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px; background: white; border-radius: 9px; padding: 7px; font-size: 10px; }
+.boomii-booking-button { display: inline-block; background: #2345f5; color: white; border-radius: 999px; padding: 6px 8px; font-size: 10px; line-height: 1.3; text-align: center; }
+.boomii-booking-button.inactive { background: #e8ebf2; color: #555f73; }
+.boomii-mini-flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.boomii-mini-flow li { border: 1px solid var(--line); background: var(--surface); padding: 12px; display: grid; align-content: start; gap: 6px; }
+.boomii-mini-flow li > span { color: var(--accent-text); font-size: 13px; }
+.boomii-mini-flow li strong { display: block; font-size: 14px; font-weight: 550; margin-bottom: 4px; }
+.boomii-mini-flow li small { display: block; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.boomii-detail-block .boomii-evidence-note { margin: 11px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+@container (max-width: 640px) {
+  .boomii-architecture, .boomii-booking-flow { grid-template-columns: 1fr; gap: 10px; }
+  .boomii-flow-arrow { height: 20px; transform: rotate(90deg); }
+  .boomii-style-top { grid-template-columns: 1fr; }
+  .boomii-social-grid { grid-template-columns: 1fr; }
+  .boomii-social-card a { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: start; }
+  .boomii-booking-stage { width: min(100%,310px); margin-inline: auto; }
+  .boomii-booking-phone { min-height: 0; padding: 12px; gap: 8px; }
+  .boomii-booking-phone h5, .boomii-booking-service b { font-size: 13px; }
+  .boomii-booking-service, .boomii-booking-summary, .boomii-booking-bottom { font-size: 12px; }
+  .boomii-booking-dates > span, .boomii-booking-times > span, .boomii-booking-button { font-size: 11px; }
+}
+@container (max-width: 430px) {
+  .boomii-mini-flow { grid-template-columns: 1fr; }
+  .boomii-style-examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .boomii-social-card a { display: flex; }
+}
 @media (max-width: 850px) {
   .boomii-architecture { grid-template-columns: 1fr; gap: 10px; }
   .boomii-flow-arrow { height: 20px; transform: rotate(90deg); }
@@ -1219,3 +1274,21 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .topic-mini-radio > i.selected { border: 1.5px solid #2b5fbe; }.topic-mini-radio > i.selected::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2b5fbe; }
 .topic-example + .topic-point { border-top: 1px solid var(--line); }
 @media (max-width: 650px) { .topic-example { padding: 12px 14px; }.topic-demo-grid { grid-auto-flow: row; grid-template-columns: 1fr; }.topic-demo-rows > div { grid-template-columns: minmax(0,1fr) minmax(85px,.65fr); }.topic-demo-rows > div small { grid-column: 1/-1; }.topic-demo-rows.topic-demo-states > div { grid-template-columns: minmax(0,1fr) minmax(90px,.75fr); }.topic-demo-states .topic-demo-feedback { grid-row: 2; }.topic-demo-states .topic-demo-button { grid-row: 1/3; grid-column: 2; }.topic-demo-table > div { grid-template-columns: 70px minmax(0,1fr); }.topic-action-icons { gap: 4px; }.topic-action-icon small { font-size: 9px; } }
+
+/* Longer portfolio navigation labels, with a complete visible menu on small screens. */
+@media (max-width: 1050px) { .header-role { display: none; } }
+@media (max-width: 760px) {
+  html { --header-offset: 116px; }
+  .header-inner { min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: 'brand language' 'navigation navigation'; gap: 5px 14px; padding: 9px 0 5px; }
+  .wordmark { grid-area: brand; justify-self: start; }
+  .language-switch { grid-area: language; justify-self: end; }
+  .top-nav { grid-area: navigation; min-width: 0; margin-left: 0; justify-content: space-between; gap: 8px; }
+  .top-nav a { font-size: 12px; padding: 7px 0; }
+}
+@media (max-width: 430px) {
+  html { --header-offset: 136px; }
+  .top-nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0 4px; white-space: normal; }
+  .top-nav a { grid-column: span 2; text-align: center; line-height: 1.35; padding: 6px 2px; font-size: 12px; }
+  .top-nav a:nth-child(n+4) { grid-column: span 3; }
+  .top-nav a::after { bottom: 1px; }
+}
