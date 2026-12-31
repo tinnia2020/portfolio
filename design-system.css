@@ -182,3 +182,13 @@
 .ds-case-examples > .ds-comparison-block { margin-top: 23px; padding-top: 20px; }
 .ds-case-examples > .ds-comparison-block > h4 { font-size: clamp(19px,2vw,24px); font-weight: 650; margin: 0 0 10px; }
 @media (max-width: 760px) { .ds-case-three { grid-template-columns: 1fr; } .ds-research-cta { align-items: flex-start; flex-direction: column; gap: 12px; } .ds-research-cta .button { max-width: 100%; } }
+
+/* Keep the final case decision link and project navigation visually connected. */
+.design-system-case #refactoring-strategy { margin-bottom: 28px; }
+.design-system-case #refactoring-strategy > #design-decisions { margin-top: 18px; }
+.design-system-case #refactoring-strategy + .case-next { border-bottom: 0; padding: 20px 0; }
+@media (max-width: 560px) {
+  .design-system-case #refactoring-strategy { margin-bottom: 22px; }
+  .design-system-case #refactoring-strategy > #design-decisions { margin-top: 16px; }
+  .design-system-case #refactoring-strategy + .case-next { padding: 16px 0; }
+}
