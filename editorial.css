@@ -555,6 +555,9 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
   .admin-case > .case-meta { margin-bottom: 24px; }
   .admin-case > #design-challenges { margin-top: 24px; }
 }
+.case-challenge-summary { list-style: disc; display: grid; gap: 8px; max-width: 850px; margin: 0 0 19px; padding-left: 19px; color: var(--muted); font-size: 16px; line-height: 1.75; font-weight: 400; }
+.case-challenge-summary li::marker { color: var(--accent-text); }
+@media (max-width: 560px) { .case-challenge-summary { font-size: 15px; line-height: 1.7; gap: 6px; } }
 .case-challenge-subheading { font-size: 20px; line-height: 1.4; font-weight: 650; margin: 30px 0 0; }
 .case-challenges .case-detail-grid { margin-top: 16px; }
 .case-challenges .detail-number { font: 500 26px/1 var(--display); }

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="從權限架構規劃、共用規則到 AI 輔助設計，完成 110+ 頁後台權限介面與開發規格。">
+  <meta name="description" content="後台管理員權限重構涵蓋權限架構、共用規則及 AI 輔助設計，完成 110+ 頁介面與開發規格。">
   <meta name="theme-color" content="#f9f9f7">
-  <title>後台管理員權限改版 — Tina Yu</title>
-  <link rel="stylesheet" href="../editorial.css?v=comparison-clean-1">
+  <title>後台管理員權限重構 — Tina Yu</title>
+  <link rel="stylesheet" href="../editorial.css?v=case01-summary-1">
   <script src="../script.js?v=comparison-clean-1" defer></script>
 </head>
 <body class="editorial-version editorial-case">
@@ -22,11 +22,11 @@
     <div class="case-breadcrumb"><a href="index.html#work"><svg class="site-icon site-icon--arrow-left" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回作品</a><span>設計案例</span></div>
     <div class="case-label">01 / 系統設計</div>
     <div class="case-heading">
-      <h1>後台管理員權限改版<span class="case-en-title">Admin Permissions Redesign</span></h1>
+      <h1>後台管理員權限重構<span class="case-en-title">Admin Permissions Redesign</span></h1>
       <p>讓複雜的後台操作權限更清楚，並建立共用規則，讓整個系統的操作狀態更一致。</p>
     </div>
     <div class="case-cover comparison-case-cover">
-      <button type="button" class="zoomable" aria-label="放大管理員權限改版前後比較"><picture><source media="(max-width: 650px)" srcset="../assets/admin-workspace-comparison-clean-zh-mobile.svg" width="1050" height="1350"><img src="../assets/admin-workspace-comparison-clean-zh.svg" width="2000" height="650" alt="舊版角色編輯及進階設定彈窗，與新版角色權限管理頁面對照"></picture></button>
+      <button type="button" class="zoomable" aria-label="放大管理員權限重構前後比較"><picture><source media="(max-width: 650px)" srcset="../assets/admin-workspace-comparison-clean-zh-mobile.svg" width="1050" height="1350"><img src="../assets/admin-workspace-comparison-clean-zh.svg" width="2000" height="650" alt="舊版角色編輯及進階設定彈窗，與新版角色權限管理頁面對照"></picture></button>
 
     </div>
     <dl class="case-meta">
@@ -37,8 +37,12 @@
     <section class="case-section case-challenges" id="design-challenges" aria-labelledby="design-challenges-title">
       <p class="section-index"><span class="index-dot"></span> 設計背景 · 痛點盤點</p>
       <h2 id="design-challenges-title">功能持續擴充下的權限設計挑戰</h2>
-      <p>系統歷經<mark class="text-highlight">七至八年的持續擴充</mark>，早期尚未有專職設計師參與規劃，權限功能隨著業務需求逐步疊加，形成許多<mark class="text-highlight">特殊規則與非預期行為</mark>，部分行為也逐漸成為使用者習慣的操作方式。</p>
-      <p>隨著系統擴充至 <mark class="text-highlight">100+ 頁面</mark>，管理員需要<mark class="text-highlight">具備一定的先備知識</mark>，才能正確理解與設定權限，開發團隊也面臨<mark class="text-highlight">規則不一致與維護困難</mark>的問題。</p>
+      <ul class="case-challenge-summary">
+        <li>系統歷經<mark class="text-highlight">七至八年</mark>的持續擴充，早期尚未有專職設計師參與規劃，權限功能隨業務需求逐步累加。</li>
+        <li>累積許多<mark class="text-highlight">特殊規則與非預期行為</mark>，部分已成為使用者習慣的操作方式。</li>
+        <li>系統擴充至 <mark class="text-highlight">100+ 頁面</mark>，管理員需要具備一定的<mark class="text-highlight">先備知識</mark>才能正確設定權限。</li>
+        <li>開發團隊面臨<mark class="text-highlight">規則不一致與維護困難</mark>的問題。</li>
+      </ul>
       <h3 class="case-challenge-subheading">四大設計痛點</h3>
       <div class="case-detail-grid">
         <article class="detail-card">
