@@ -1298,3 +1298,12 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
   .top-nav a:nth-child(n+4) { grid-column: span 3; }
   .top-nav a::after { bottom: 1px; }
 }
+
+/* Keep the full comparison visible in the Chinese portfolio. */
+.editorial-hero-case img.admin-comparison-compact {
+  aspect-ratio: 2024 / 794;
+  object-fit: contain;
+  filter: none;
+}
+.editorial-project-visual:has(> .admin-comparison-compact) { aspect-ratio: 2024 / 794; }
+.editorial-project-image.admin-comparison-compact { object-fit: contain; }
