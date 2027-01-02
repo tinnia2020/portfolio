@@ -215,7 +215,6 @@ document.querySelectorAll('[data-ai-review]').forEach(demo => {
     response: demo.querySelector('.review-response'),
     report: demo.querySelector('.review-report')
   };
-  const pending = demo.querySelector('.review-pending');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 10000;
   let elapsed = 0;
@@ -238,8 +237,6 @@ document.querySelectorAll('[data-ai-review]').forEach(demo => {
         element.setAttribute('aria-hidden', String(name !== scene));
       });
     }
-    const pendingHidden = String(stage !== 'complete');
-    if (pending.getAttribute('aria-hidden') !== pendingHidden) pending.setAttribute('aria-hidden', pendingHidden);
     const seconds = Math.floor(elapsed / 1000);
     if (progress.value !== seconds) {
       progress.value = seconds;

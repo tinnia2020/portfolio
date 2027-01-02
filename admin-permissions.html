@@ -6,8 +6,8 @@
   <meta name="description" content="From permission architecture and shared rules to AI-assisted design, I completed 110+ admin interface screens and development specifications.">
   <meta name="theme-color" content="#f9f9f7">
   <title>Admin Permissions Redesign — Tina Yu</title>
-  <link rel="stylesheet" href="editorial.css?v=case01-divider-1">
-  <script src="script.js?v=header-navigation-1" defer></script>
+  <link rel="stylesheet" href="editorial.css?v=case01-model-review-1">
+  <script src="script.js?v=case01-model-review-1" defer></script>
 </head>
 <body class="editorial-version editorial-case">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -143,6 +143,20 @@
               </div>
               <p class="architecture-caption">Simplified diagrams based on the original design.</p>
             </div>
+            <div class="process-task access-models">
+              <h4 id="access-models-title">Access control models</h4>
+              <table class="access-model-table" aria-labelledby="access-models-title">
+                <thead><tr><th scope="col">Approach</th><th scope="col">Design considerations</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Direct user permissions</th><td>Flexible assignments, with more individual maintenance as accounts grow.</td></tr>
+                  <tr class="access-model-selected"><th scope="row">Role-based access control (RBAC)</th><td>Reuse permissions through roles for easier management across accounts and pages.</td></tr>
+                  <tr><th scope="row">Attribute-based access control (ABAC)</th><td>Control access using user, resource and contextual attributes, with more complex policy rules.</td></tr>
+                </tbody>
+              </table>
+              <h4 class="access-decision-title">Design decision</h4>
+              <p class="access-decision-copy">Retain <mark class="text-highlight">roles as the organizing structure</mark> while keeping granular page and action permissions. Keep data scopes at the action level and <mark class="text-highlight">centralize sensitive-data masking at the role level</mark> to reduce redundant configuration and preserve flexibility.</p>
+              <p class="access-model-references">Research references · <a href="https://csrc.nist.gov/projects/role-based-access-control" target="_blank" rel="noopener noreferrer">NIST RBAC</a> · <a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final" target="_blank" rel="noopener noreferrer">NIST ABAC</a></p>
+            </div>
           </section>
 
           <section class="process-panel" id="process-panel-2" role="tabpanel" aria-labelledby="process-tab-2" tabindex="0" hidden>
@@ -228,7 +242,6 @@
                   </div>
                 </div>
                 <div class="review-scene review-report" aria-hidden="false">
-                  <h5>Specification review report</h5>
                   <div class="review-issue review-issue-one">
                     <h6><span class="review-issue-title"><span class="review-issue-number">#1</span> Spec conflict | Edit action state</span><span class="review-issue-status review-status-revision">Figma revision needed</span></h6>
                     <div class="review-sources">
@@ -253,21 +266,10 @@
                       <div class="review-source review-source-new"><div class="review-source-label">New rules</div><strong>Role-level settings</strong><div class="review-mini-role" aria-hidden="true"><span><svg class="review-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.5"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M7 20v-2a5 5 0 0 1 10 0v2M1 18v-1a4 4 0 0 1 5-4m17 5v-1a4 4 0 0 0-5-4"/></svg></span><svg class="review-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span><svg class="review-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3-.5 3-2 1.2-2.8-.9-2 3.4 2.2 2.1v2.4l-2.2 2.1 2 3.4 2.8-.9 2 1.2.5 3h4l.5-3 2-1.2 2.8.9 2-3.4-2.2-2.1v-2.4l2.2-2.1-2-3.4-2.8.9-2-1.2-.5-3z"/><circle cx="11" cy="13" r="3"/></svg></span></div></div>
                     </div>
                   </div>
-                  <div class="review-pending"><span>Pending designer review</span></div>
                 </div>
               </div>
-              <div class="review-footer"><small>Illustrative examples with anonymized rules and interface details.</small><div class="review-time" hidden><progress value="10" max="10" aria-label="Animation progress"></progress><span>00:10 / 00:10</span></div></div>
+              <div class="review-footer"><div class="review-time" hidden><progress value="10" max="10" aria-label="Animation progress"></progress><span>00:10 / 00:10</span></div></div>
             </figure>
-            <div class="process-task">
-              <h4>Screen-by-screen review checklist</h4>
-              <ul class="process-review-list">
-                <li><span class="process-check" aria-hidden="true"><svg class="site-icon site-icon--check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><div><strong>Functionality and actions</strong><p>Review each feature, permission scope, and configuration entry point for omissions.</p></div></li>
-                <li><span class="process-check" aria-hidden="true"><svg class="site-icon site-icon--check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><div><strong>Interface and state consistency</strong><p>Ensure overview states, detailed permissions, shared settings, and explanatory text all reflect the same actual behavior.</p></div></li>
-                <li><span class="process-check" aria-hidden="true"><svg class="site-icon site-icon--check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><div><strong>Exceptions and edge cases</strong><p>Check scenarios such as missing or restored permissions, changes to shared settings, and leaving a page with unsaved changes.</p></div></li>
-                <li><span class="process-check" aria-hidden="true"><svg class="site-icon site-icon--check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><div><strong>Designs and specifications</strong><p>Cross-check Confluence specifications, Figma designs, and the existing system architecture to identify conflicting rules or omissions and clarify implementation requirements.</p></div></li>
-                <li><span class="process-check" aria-hidden="true"><svg class="site-icon site-icon--check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><div><strong>Legacy data migration</strong><p>Review how existing roles, permission settings, and legacy data map to the redesigned rules, and identify cases that may require special migration handling.</p></div></li>
-              </ul>
-            </div>
             <aside class="process-ai-box process-ai-expanded">
               <div class="process-ai-box-label"><span aria-hidden="true"><svg class="site-icon site-icon--star" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6"/></svg></span> AI in practice: Cross-check Confluence, Figma and the existing system architecture for conflicting rules and data migration risks.</div>
               <div class="ai-activity"><strong>Rule conflicts</strong><p>Cross-reference Confluence specifications, Figma designs, and the existing system architecture to flag conflicting behavior, inconsistent rules, and missing scenarios.</p></div>

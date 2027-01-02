@@ -375,6 +375,24 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
 .architecture-card { background: #f3f3f1; border-color: var(--line); border-radius: 0; }
 .architecture-after { background: #fff1eb; border-color: #ebc2b4; }
 .architecture-after .architecture-heading span { color: var(--accent-text); }
+
+.access-model-table { width: 100%; table-layout: fixed; border: 1px solid var(--line); border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.access-model-table th, .access-model-table td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.access-model-table thead th { background: var(--surface); font-weight: 650; }
+.access-model-table thead th:first-child { width: 36%; }
+.access-model-table tbody th { font-weight: 400; }
+.access-model-table .access-model-selected { background: #fff1eb; }
+.access-model-table .access-model-selected th { box-shadow: inset 3px 0 var(--accent); }
+.access-models .access-decision-title { margin: 19px 0 6px; }
+.access-decision-copy { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink); }
+.access-model-references { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.access-model-references a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.access-model-references a:hover { color: var(--accent-text); }
+@media (max-width: 560px) {
+  .access-model-table { font-size: 13px; }
+  .access-model-table th, .access-model-table td { padding: 8px; }
+  .access-decision-copy { font-size: 13px; }
+}
 .tree-node, .process-rule-card, .process-deliverable > div, .process-review-list li, .process-check, .process-review-box, .process-rule-status { border-radius: 0; }
 .tree-node { background: white; border-color: #aaa; }
 .tree-node-muted { background: #e5e5e2; }
@@ -857,7 +875,7 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .review-icon { width: 1.15em; height: 1.15em; flex: 0 0 auto; vertical-align: middle; }
 .review-toggle .review-pause-icon, .review-toggle[data-playing="true"] .review-play-icon { display: none; }
 .review-toggle[data-playing="true"] .review-pause-icon { display: inline-block; }
-.review-frame { display: grid; min-height: 342px; border: 1px solid #8f8f8b; background: #fcfcfb; border-radius: 5px; }
+.review-frame { display: grid; min-height: 288px; border: 1px solid #8f8f8b; background: #fcfcfb; border-radius: 5px; }
 .review-scene { grid-area: 1 / 1; min-width: 0; padding: clamp(10px, 2.5cqi, 18px); visibility: hidden; }
 .ai-review-demo[data-stage="prompt"] .review-prompt, .ai-review-demo[data-stage="response"] .review-response, .ai-review-demo:is([data-stage="report"], [data-stage="focus-one"], [data-stage="focus-two"], [data-stage="complete"]) .review-report { visibility: visible; }
 .review-prompt, .review-response { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
@@ -893,7 +911,6 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .ai-review-demo[data-stage="response"] .review-pointer { animation: review-pointer-click 2s ease both; }
 @keyframes review-pointer-click { 0%, 42% { transform: translate(9px, 6px); opacity: 0; } 70% { transform: translate(-8px, -23px); opacity: 1; } 90% { transform: translate(-8px, -23px) scale(.82); } 100% { transform: translate(-8px, -23px); } }
 .review-report { display: flex; flex-direction: column; justify-content: center; gap: 9px; }
-.review-report h5 { margin: 0 0 2px; padding-left: 9px; border-left: 4px solid var(--accent); font-size: clamp(17px, 4cqi, 21px); line-height: 1.25; font-weight: 750; }
 .review-issue { border: 1px solid #d7d7d4; border-radius: 4px; background: white; }
 .review-issue h6 { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 6px 8px; background: #faeee8; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.3; }
 .review-issue-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
@@ -927,13 +944,9 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .review-mini-role { justify-content: flex-start; gap: 6px; }
 .review-mini-role > span { display: grid; place-items: center; min-width: 35px; flex: 1; height: 39px; background: #f4f4f3; border: 1px solid #bfbfbd; border-radius: 3px; }
 .review-mini-role > span .review-icon { width: 24px; height: 24px; }
-.review-pending { min-height: 28px; display: flex; align-items: center; gap: 8px; visibility: hidden; }
-.review-pending::before, .review-pending::after { content: ''; height: 1px; flex: 1; background: #b9b9b6; }
-.review-pending > span { display: block; color: var(--accent-text); background: var(--lime); font-size: 13px; font-weight: 750; padding: 4px 12px; border-radius: 3px; text-align: center; }
-.ai-review-demo[data-stage="complete"] .review-pending { visibility: visible; }
 .ai-review-demo[data-stage="focus-one"] .review-issue-one, .ai-review-demo[data-stage="focus-two"] .review-issue-two { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.review-footer { margin-top: 8px; }
-.review-footer small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.review-footer { margin-top: 8px; justify-content: flex-end; }
+.review-footer:has(.review-time[hidden]) { display: none; }
 .review-time { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .review-time progress { appearance: none; height: 3px; width: 52px; background: #dededb; border: 0; color: var(--accent); }
 .review-time progress::-webkit-progress-bar { background: #dededb; }
@@ -941,7 +954,6 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
 .review-time progress::-moz-progress-bar { background: var(--accent); }
 .ai-review-demo:not([data-playing="true"]) .review-send, .ai-review-demo:not([data-playing="true"]) .review-pointer { animation-play-state: paused; }
 @container (max-width: 360px) {
-  .review-frame { min-height: 350px; }
   .review-source { padding: 6px; }
   .review-file-card { margin-left: 0; }
   .review-message, .review-answer { font-size: 13px; }
