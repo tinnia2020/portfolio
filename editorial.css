@@ -295,6 +295,12 @@ html[lang="zh-Hant"] .case-heading h1 { font: 700 clamp(42px, 5.6vw, 72px)/1.18 
 .case-heading p { color: var(--muted); }
 .case-cover { background: var(--surface); padding: clamp(15px, 2.9vw, 36px); border: 0; border-radius: 0; box-shadow: none; }
 .case-cover img { border: 0; border-radius: 0; box-shadow: none; }
+.comparison-case-cover { background: transparent; padding: 0; }
+.comparison-case-cover picture { display: block; }
+.comparison-case-cover img { display: block; height: auto; max-height: none; object-fit: contain; }
+@media (max-width: 650px) {
+  .editorial-case .lightbox img { width: 100%; height: auto; max-height: none; }
+}
 .cover-caption { color: var(--muted); letter-spacing: .04em; }
 .case-meta { gap: 1px; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--line); }
 .case-meta > div { background: var(--paper); }
@@ -1311,11 +1317,8 @@ html[lang="zh-Hant"] .topic-article .case-heading h1 { font-size: clamp(30px,4.6
   .top-nav a::after { bottom: 1px; }
 }
 
-/* Keep the full comparison visible in the Chinese portfolio. */
-.editorial-hero-case img.admin-comparison-compact {
-  aspect-ratio: 2024 / 794;
-  object-fit: contain;
-  filter: none;
-}
-.editorial-project-visual:has(> .admin-comparison-compact) { aspect-ratio: 2024 / 794; }
-.editorial-project-image.admin-comparison-compact { object-fit: contain; }
+/* Comparison artwork keeps its native proportions and transparent surrounding area. */
+.editorial-hero-case img.admin-comparison-compact { aspect-ratio: 2000 / 650; object-fit: contain; filter: none; }
+.editorial-project-visual:has(> :is(.admin-comparison-compact, .ds-comparison-compact, .taaze-comparison-compact)) { aspect-ratio: auto; background: transparent; border: 0; }
+.editorial-project-image:is(.admin-comparison-compact, .ds-comparison-compact, .taaze-comparison-compact) { width: 100%; height: auto; object-fit: contain; display: block; }
+.editorial-project-link:hover .editorial-project-image:is(.admin-comparison-compact, .ds-comparison-compact, .taaze-comparison-compact) { transform: none; }
