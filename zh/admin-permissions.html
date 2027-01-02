@@ -6,8 +6,10 @@
   <meta name="description" content="後台管理員權限重構涵蓋權限架構、共用規則及 AI 輔助設計，完成 110+ 頁介面與開發規格。">
   <meta name="theme-color" content="#f9f9f7">
   <title>後台管理員權限重構 — Tina Yu</title>
-  <link rel="stylesheet" href="../editorial.css?v=case01-summary-1">
+  <link rel="stylesheet" href="../editorial.css?v=visual-framing-1">
   <script src="../script.js?v=comparison-clean-1" defer></script>
+  <link rel="stylesheet" href="../permission-demo.css?v=1">
+  <script src="../permission-demo.js?v=1" defer></script>
 </head>
 <body class="editorial-version editorial-case">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -307,10 +309,82 @@
       <div class="case-interface-transition" aria-hidden="true"><span></span><svg class="site-icon site-icon--arrow-down" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><span></span></div>
       <div class="case-interface-stage">
         <div class="case-interface-stage-heading"><span class="case-interface-badge after-badge">AFTER</span><h3>改版後｜集中式權限管理頁面</h3></div>
-        <figure class="case-interface-figure case-interface-after">
-          <div class="case-interface-figure-heading"><span>03</span><h4>角色權限設定</h4></div>
-          <button type="button" class="zoomable" aria-label="放大新版角色權限管理頁面"><img src="../assets/admin-workspace-after-zh.webp" alt="新版角色權限設定頁面，左側集中全域設定和頁面權限，右側呈現分類的敏感資料遮罩設定" loading="lazy"></button>
-          <figcaption><p>左側顯示全域設定及各頁面的檢視、匯出與操作狀態，右側切換至對應的詳細設定。敏感資料權限提升到角色層級，集中管理各類資料的遮罩設定。</p><span class="case-image-hint">點擊畫面放大 <svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></figcaption>
+        <figure class="case-interface-figure case-interface-after permission-demo" data-permission-demo data-page="mask" data-action="false" data-stage="overview" data-pd-partial="部分可用" data-pd-none="不可使用" data-pd-unset="未設定" data-pd-partialset="部分設定" data-pd-all="全部資料" data-pd-specific="指定範圍 A">
+          <div class="case-interface-figure-heading permission-demo-heading"><span>03</span><h4>角色權限設定</h4><div class="review-controls permission-demo-controls" hidden><button class="review-toggle pd-toggle" type="button" data-pd-play="播放" data-pd-pause="暫停"><svg class="pd-icon review-play-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7z"/></svg><svg class="pd-icon review-pause-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14m6-14v14"/></svg><span>播放</span></button><button class="pd-replay" type="button" aria-label="重播"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg><span>重播</span></button></div></div>
+          <div class="permission-demo-frame" role="img" aria-label="15 秒操作示意：勾選敏感資料隱碼，切換至帳號列表，啟用操作權限及設定適用資料範圍，最後點擊更新。">
+            <img class="permission-demo-poster" src="../assets/admin-workspace-after-zh.webp" width="1850" height="1280" alt="" loading="lazy">
+            <div class="permission-demo-ui" hidden aria-hidden="true">
+              <div class="pd-topbar"><span class="pd-logo"><i></i>管理後台</span><span class="pd-environment">示意環境<svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></span></div>
+              <div class="pd-shell">
+                <div class="pd-sidebar"><div class="pd-search"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5"/></svg>搜尋</div><span class="pd-nav-title">工作區</span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>總覽</span></span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>使用者</span></span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>管理設定</span></span>
+                  <span class="pd-nav-item pd-nav-active"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>角色權限</span></span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>成員管理</span></span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>操作紀錄</span></span><span class="pd-nav-title">管理功能</span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>報表</span></span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>通知</span></span>
+                  <span class="pd-nav-item"><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>系統設定</span></span></div>
+                <div class="pd-main">
+                  <div class="pd-breadcrumb">管理後台 / 角色權限 / 新增角色</div><div class="pd-role"><strong>角色資訊</strong><span class="pd-role-field">營運角色</span></div>
+                  <div class="pd-workspace">
+                    <div class="pd-left"><div class="pd-left-title">全域設定</div><div class="pd-global-row"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><strong>敏感資料權限</strong></span><small data-pd-global-status>未設定</small></div><div class="pd-left-title pd-permission-title">頁面權限</div><div class="pd-page-head"><span></span><span>檢視</span><span>匯出</span><span>操作</span></div><div class="pd-page-list">
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>首頁</span></span><span class="pd-dot "></span><span class="pd-dot pd-dot-na"></span><span class="pd-dot pd-dot-na"></span></div>
+                       <div class="pd-page-row pd-user-parent"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg><span>使用者</span></span><span class="pd-dot pd-view-on"></span><span class="pd-dot "></span><span class="pd-dot pd-action-indicator"></span></div>
+                       <div class="pd-page-row pd-account-row" data-pd-target="page"> <span><span>帳號列表</span></span><span class="pd-dot pd-view-on"></span><span class="pd-dot "></span><span class="pd-dot pd-action-indicator"></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>管理設定</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>團隊管理</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>報表</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>操作紀錄</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>通知</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>工作區設定</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div>
+                       <div class="pd-page-row pd-mobile-hide"><span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span>整合設定</span></span><span class="pd-dot "></span><span class="pd-dot "></span><span class="pd-dot "></span></div></div></div>
+                    <div class="pd-detail">
+                      <div class="pd-pane pd-mask-pane"><div class="pd-pane-header"><strong>敏感資料權限</strong><p>勾選後，所選欄位將顯示遮罩；部分欄位可設定遮罩方式。</p></div>
+                      <div class="pd-mask-group"><div class="pd-group-heading"><strong>使用者資訊</strong><span><span class="pd-check"></span>全選</span></div><div class="pd-field-grid">
+                        <span class="pd-field"><span class="pd-check"></span><span>帳號識別碼</span><svg class="pd-icon pd-mask-option" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 2-6 10-10 4 4-10 10zM14 6l4 4"/></svg></span>
+                        <span class="pd-field" data-pd-target="mask-name"><span class="pd-check" data-pd-check="name"></span><span>姓名</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>出生日期</span></span>
+                        <span class="pd-field" data-pd-target="mask-phone"><span class="pd-check" data-pd-check="phone"></span><span>電話</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>電子郵件</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>聯絡地址</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>城市</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>地區</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>郵遞區號</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>國家</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>個人備註</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>聯絡方式</span></span></div></div>
+                      <div class="pd-mask-group pd-mask-secondary"><div class="pd-group-heading"><strong>團隊成員資訊</strong><span><span class="pd-check"></span>全選</span></div><div class="pd-field-grid">
+                        <span class="pd-field"><span class="pd-check"></span><span>成員識別碼</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>姓名</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>電話</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>電子郵件</span></span></div></div>
+                      <div class="pd-mask-group pd-mask-secondary"><div class="pd-group-heading"><strong>組織資訊</strong><span><span class="pd-check"></span>全選</span></div><div class="pd-field-grid">
+                        <span class="pd-field"><span class="pd-check"></span><span>組織識別碼</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>聯絡人</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>聯絡電話</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>聯絡信箱</span></span></div></div>
+                      <div class="pd-mask-group pd-mask-secondary"><div class="pd-group-heading"><strong>工作區資料</strong><span><span class="pd-check"></span>全選</span></div><div class="pd-field-grid">
+                        <span class="pd-field"><span class="pd-check"></span><span>工作區識別碼</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>支援聯絡人</span></span>
+                        <span class="pd-field"><span class="pd-check"></span><span>聯絡信箱</span></span></div></div></div>
+                      <div class="pd-pane pd-action-pane"><div class="pd-pane-header"><strong>帳號列表</strong><p>設定來源 · 帳號列表</p></div><div class="pd-action-heading"><strong>操作權限</strong><span class="pd-status-badge" data-pd-action-status>不可使用</span></div>
+                      <div class="pd-action-row pd-action-feature" data-pd-target="action"><span><span class="pd-check" data-pd-check="action"></span><strong>停用帳號</strong></span><small>可在此編輯</small></div>
+ <div class="pd-scope"><div class="pd-scope-label">適用資料範圍<small>適用於此項操作</small></div><div class="pd-select-wrap"><div class="pd-select" data-pd-target="scope"><span data-pd-scope-value>全部資料</span><svg class="pd-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></div><div class="pd-options" data-pd-menu hidden><div>全部資料</div><div data-pd-target="option">指定範圍 A</div></div></div></div>
+                      <div class="pd-action-row"><span><span class="pd-check"></span>新增帳號</span></div>
+                      <div class="pd-action-row"><span><span class="pd-check"></span>批次處理</span></div>
+                      <div class="pd-action-row"><span><span class="pd-check"></span>指派群組</span></div></div>
+                    </div>
+                  </div>
+                  <div class="pd-footer"><span class="pd-cancel">取消</span><span class="pd-update" data-pd-target="update">更新</span></div>
+                </div>
+              </div>
+              <div class="pd-cursor" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" fill="white" stroke="#172033" stroke-width="1.7" stroke-linejoin="round"><path d="M3 2 23 17l-9 1-4 9z"/></svg></div>
+            </div>
+          </div>
+          <div class="permission-demo-time" hidden><progress max="15" value="0" aria-label="動畫進度"></progress><span>00:00 / 00:15</span></div>
+          <figcaption><p>左側顯示全域設定及各頁面的檢視、匯出與操作狀態，右側切換至對應的詳細設定。敏感資料權限提升到角色層級，集中管理各類資料的遮罩設定。</p></figcaption>
         </figure>
       </div>
       <p class="case-reconstruction-note">畫面依實際設計重新繪製，所有名稱、欄位與資料皆已替換為通用示例。</p>

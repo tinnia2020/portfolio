@@ -375,7 +375,7 @@ if (zoomButtons.length > 0) {
     button.addEventListener('click', () => {
       const image = button.querySelector('img');
       previousFocus = button;
-      enlargedImage.src = image.currentSrc || image.src;
+      enlargedImage.src = button.dataset.zoomSrc || image.currentSrc || image.src;
       enlargedImage.alt = image.alt;
       lightbox.querySelector('.lightbox-caption').textContent = image.alt;
       lightbox.showModal();

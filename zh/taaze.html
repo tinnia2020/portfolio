@@ -6,8 +6,9 @@
   <meta name="description" content="讀冊 TAAZE 收藏功能優化案例，透過問卷、易用性測試、訪談與原型驗證重新設計收藏及冊格子的使用體驗。">
   <meta name="theme-color" content="#f9f9f7">
   <title>讀冊 TAAZE 收藏功能優化 — Tina Yu</title>
-  <link rel="stylesheet" href="../editorial.css?v=comparison-clean-1">
-  <script src="../script.js?v=comparison-clean-1" defer></script>
+  <link rel="stylesheet" href="../editorial.css?v=visual-framing-1">
+  <script src="../script.js?v=taaze-research-1" defer></script>
+  <link rel="stylesheet" href="../taaze-research.css?v=1">
 </head>
 <body class="editorial-version editorial-case">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -42,37 +43,37 @@
       <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大冊格子原有資訊架構"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-clean-architecture-zh-mobile.webp" width="850" height="1675"><img src="../assets/taaze-editorial-clean-architecture-zh.webp" width="1800" height="924" alt="書籍資訊頁與冊格子的原有資訊架構及重複功能" loading="lazy"></picture></button><figcaption>原版收藏與暫存功能重複，且使用者僅能從網站頁首進入冊格子。</figcaption></figure>
     </section>
 
-    <section class="case-section">
-      <h2>使用者研究｜先理解為什麼收藏功能不易被使用</h2>
-      <p>前期問卷共取得 105 份有效回覆，填答者年齡為 18–40 歲，藉此了解閱讀及網頁使用習慣，以及<mark class="text-highlight">對收藏與冊格子功能的認知</mark>。</p>
-      <div class="research-metrics" aria-label="問卷研究主要發現">
-        <div class="research-metric"><strong>105<small> 份</small></strong><span>有效問卷</span></div>
-        <div class="research-metric highlight"><strong>82%</strong><span>不知道冊格子的存在</span></div>
-        <div class="research-metric"><strong>53%</strong><span>未曾在讀冊使用收藏功能</span></div>
-      </div>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大 TAAZE 前期問卷結果"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-clean-survey-zh-mobile.webp" width="850" height="1065"><img src="../assets/taaze-editorial-clean-survey-zh.webp" width="1800" height="622" alt="105 份問卷中 78% 使用電腦版網頁、53% 未使用收藏功能、82% 不知道冊格子的存在" loading="lazy"></picture></button><figcaption>資料來源為原專案前期問卷，延伸比例的分母依圖中各項說明。</figcaption></figure>
+    <section class="case-section" id="collection-research" aria-labelledby="collection-research-title">
+      <h2 id="collection-research-title">使用者研究｜收藏功能的使用現況</h2>
+      <p><mark class="text-highlight">105 份有效問卷｜18–40 歲</mark>　藉由問卷了解閱讀、網頁使用習慣，以及對收藏與冊格子功能的認知。</p>
+      <ul class="tz-main-stats" aria-label="問卷研究主要發現">
+        <li class="tz-main-stat tz-main-focus"><strong>82%</strong><div><p>不知道冊格子的存在</p><small>另有 13% 曾注意到冊格子。</small><div class="tz-stat-track" aria-hidden="true"><span style="--percent:82%"></span></div></div></li>
+        <li class="tz-main-stat"><strong>53%</strong><div><p>未曾在讀冊使用收藏功能</p><small>另有 19% 表示曾使用。</small><div class="tz-stat-track" aria-hidden="true"><span style="--percent:53%"></span></div></div></li>
+        <li class="tz-main-stat"><strong>78%</strong><div><p>使用電腦版網頁</p><div class="tz-stat-track" aria-hidden="true"><span style="--percent:78%"></span></div></div></li></ul>
+      <h3 class="tz-research-subtitle">冊格子使用情形｜延伸問卷</h3>
+      <ul class="tz-tail-stats"><li><strong>30%</strong><p>曾注意冊格子的 13% 受訪者中，試用過且知道其功能者。</p></li><li><strong>57%</strong><p>試用過且知道其功能者中，幾乎不使用者。</p></li><li><strong>42%</strong><p>會使用冊格子的人中，用來收藏書籍者。</p></li></ul>
+      <p class="tz-research-insight">問卷結果顯示，冊格子的功能辨識度與收藏功能使用習慣值得優先改善。</p>
+      <p class="tz-research-source">資料來源：原專案前期問卷。</p>
     </section>
 
-    <section class="case-section">
+    <section class="case-section" id="usability-research">
       <h2>易用性測試｜從操作行為找出真正的問題</h2>
       <p>招募 <mark class="text-highlight">7 位原有的 TAAZE 使用者</mark>，透過 Google Meet 進行遠端易用性測試，觀察他們依照情境任務操作現有網站的流程。</p>
-      <div class="case-detail-grid">
-        <article class="detail-card"><span class="detail-number">01 / 任務</span><h3>任務測試</h3><p>依任務指示完成收藏與分類、找回收藏書籍、查看評論及追蹤其他使用者等操作。</p></article>
-        <article class="detail-card"><span class="detail-number">02 / SUS 量表</span><h3>測後易用性量表</h3><p>使用 SUS（System Usability Scale）評估使用者對既有網站易用性的感受。</p></article>
-        <article class="detail-card"><span class="detail-number">03 / 訪談</span><h3>測後訪談</h3><p>了解受測者對收藏與暫存的理解、冊格子的認知及操作時遇到的困惑。</p></article>
-        <article class="detail-card"><span class="detail-number">04 / 研究洞察</span><h3>歸納實際痛點</h3><p>收藏與冊格子的關聯性不清楚、<mark class="text-highlight">書籍資訊架構不符合認知</mark>，以及冊格子頁面複雜。</p></article>
-      </div>
-      <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大讀冊問題及需求整理"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-clean-insights-zh-mobile.webp" width="850" height="1681"><img src="../assets/taaze-editorial-clean-insights-zh.webp" width="1800" height="721" alt="讀冊收藏與冊格子連結度低、書籍資訊架構與認知不同、冊格子頁面混亂的三項痛點" loading="lazy"></picture></button><figcaption>三項核心痛點與設計目標，附原專案研究及既有介面節錄。</figcaption></figure>
+      <ol class="tz-test-flow">
+        <li><div class="tz-step"><span>01</span><h4>任務測試</h4><p>收藏與分類、找回收藏書籍、查看評論、追蹤其他使用者。</p></div><svg class="tz-step-arrow" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23m-6-6 6 6-6 6"/></svg></li>
+        <li><div class="tz-step"><span>02</span><h4>測後易用性量表</h4><p>使用 SUS 評估既有網站的易用性感受。</p></div><svg class="tz-step-arrow" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23m-6-6 6 6-6 6"/></svg></li>
+        <li><div class="tz-step"><span>03</span><h4>測後訪談</h4><p>了解收藏、暫存與冊格子的認知及操作困惑。</p></div><svg class="tz-step-arrow" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h23m-6-6 6 6-6 6"/></svg></li>
+        <li><div class="tz-step"><span>04</span><h4>歸納實際痛點</h4><p>收藏與冊格子關聯不清、書籍資訊架構不符認知、冊格子頁面複雜。</p></div></li></ol>
+      <h3 class="tz-research-subtitle tz-insight-title">三項核心痛點與設計目標</h3>
+      <div class="tz-insight-matrix"><div class="tz-insight-head" aria-hidden="true"><span>痛點</span><span>既有介面</span><span>設計目標</span></div>
+        <div class="tz-insight-row"><div class="tz-insight-pain"><span class="tz-mobile-label">痛點</span><h4>收藏與冊格子的連結度低</h4></div><div class="tz-insight-evidence"><span class="tz-mobile-label">既有介面</span><button type="button" class="zoomable tz-evidence-preview tz-evidence-header" data-zoom-src="../assets/taaze-insights.webp" aria-label="查看原圖 · 舊版頁首導覽中的冊格子入口"><img src="../assets/taaze-evidence-header.webp" width="1153" height="96" loading="lazy" alt="舊版頁首導覽中的冊格子入口"></button><small>查看原圖 <svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></small></div><div class="tz-insight-goal"><span class="tz-mobile-label">設計目標</span><p>以書籍資訊頁的介面及文案<mark class="text-highlight">引導使用者前往冊格子</mark>。</p></div></div>
+        <div class="tz-insight-row"><div class="tz-insight-pain"><span class="tz-mobile-label">痛點</span><h4>書籍資訊架構不符合認知</h4></div><div class="tz-insight-evidence"><span class="tz-mobile-label">既有介面</span><button type="button" class="zoomable tz-evidence-preview tz-evidence-book" data-zoom-src="../assets/taaze-insights.webp" aria-label="查看原圖 · 舊版書籍資訊與操作按鈕"><img src="../assets/taaze-evidence-book.webp" width="1151" height="702" loading="lazy" alt="舊版書籍資訊與操作按鈕"></button><small>查看原圖 <svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></small></div><div class="tz-insight-goal"><span class="tz-mobile-label">設計目標</span><p><mark class="text-highlight">重整書籍資訊層級</mark>，去蕪存菁。</p></div></div>
+        <div class="tz-insight-row"><div class="tz-insight-pain"><span class="tz-mobile-label">痛點</span><h4>冊格子頁面複雜</h4></div><div class="tz-insight-evidence"><span class="tz-mobile-label">既有介面</span><button type="button" class="zoomable tz-evidence-preview tz-evidence-sidebar" data-zoom-src="../assets/taaze-insights.webp" aria-label="查看原圖 · 舊版冊格子側欄"><img src="../assets/taaze-evidence-sidebar.webp" width="208" height="852" loading="lazy" alt="舊版冊格子側欄"></button><small>查看原圖 <svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></small></div><div class="tz-insight-goal"><span class="tz-mobile-label">設計目標</span><p>建立<mark class="text-highlight">有系統的書籍清單與收藏資源庫</mark>。</p></div></div></div>
+      <p class="tz-research-source">介面節錄取自原專案研究。</p>
     </section>
 
     <section class="case-section">
       <h2>設計策略｜讓收藏、分類和書櫃成為連續的體驗</h2>
-      <div class="case-detail-grid">
-        <article class="detail-card"><span class="detail-number">01</span><h3>整合重複的收藏功能</h3><p><mark class="text-highlight">將相近的暫存與收藏合併</mark>，並以「收藏至冊格子」的文字及畫面引導使用者。</p></article>
-        <article class="detail-card"><span class="detail-number">02</span><h3>整理書籍資訊層級</h3><p>區分主要、次要操作及資訊，讓使用者更快速找到收藏與購買入口。</p></article>
-        <article class="detail-card"><span class="detail-number">03</span><h3>重整冊格子頁面</h3><p>整理書籍、徵求中、二手商店及評論等主要內容，將書籍分類改為<mark class="text-highlight">易於辨識的圖像呈現</mark>。</p></article>
-        <article class="detail-card"><span class="detail-number">04</span><h3>設計收藏後的下一步</h3><p><mark class="text-highlight">收藏時可直接選擇或建立分類</mark>，完成後透過介面清楚引導至冊格子查看收藏。</p></article>
-      </div>
       <figure class="case-figure"><button type="button" class="zoomable" aria-label="放大收藏功能 UI Flow"><picture><source media="(max-width: 650px)" srcset="../assets/taaze-editorial-clean-flow-zh-mobile.webp" width="850" height="1970"><img src="../assets/taaze-editorial-clean-flow-zh.webp" width="1800" height="637" alt="讀冊收藏功能的 UI Flow 流程圖" loading="lazy"></picture></button><figcaption>UI Flow — 將收藏、分類、查找書籍及返回書櫃的互動串接為完整流程。</figcaption></figure>
     </section>
 
@@ -103,7 +104,6 @@
       <div class="case-links">
         <a class="button" href="https://www.figma.com/proto/JFHHyeF7U9pshWYYG8bLBI/TINA-TAZEE?page-id=0%253A1&amp;type=design&amp;node-id=1-4&amp;viewport=547%252C485%252C0.22&amp;t=TKeSLRjsey79eeCF-1&amp;scaling=scale-down&amp;starting-point-node-id=1%253A4&amp;mode=design" target="_blank" rel="noopener noreferrer">Figma 互動原型 <span><svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
         <a class="button secondary" href="https://www.figma.com/file/WLf15XSnwAeK7KbU0TPZqN/TAZEE-UI-FLOW?type=whiteboard&amp;node-id=2%253A373&amp;t=TRKFun2HTZfY37wk-1" target="_blank" rel="noopener noreferrer">完整 UI Flow <span><svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
-        <a class="button secondary" href="https://www.behance.net/gallery/197315549/UIUX-TAAZE" target="_blank" rel="noopener noreferrer">Behance 完整案例 <span><svg class="site-icon site-icon--arrow-ne" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
       </div>
     </section>
     <nav class="case-next project-next" aria-label="其他作品"><a href="index.html#work"><span><svg class="site-icon site-icon--arrow-left" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 所有作品</span>返回所有作品</a><a href="boomii.html"><span>下一個作品 <svg class="site-icon site-icon--arrow-right" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>Boomii AI 預約管理平台</a></nav>
