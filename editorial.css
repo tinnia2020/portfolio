@@ -525,6 +525,12 @@ html[lang="zh-Hant"] .case-section h2 { font-family: var(--display); font-weight
 }
 
 .case-challenges, .case-design-goals { scroll-margin-top: 110px; }
+.admin-case > .case-meta { margin-bottom: 36px; }
+.admin-case > #design-challenges { border-top: 0; padding-top: 0; margin-top: 36px; }
+@media (max-width: 560px) {
+  .admin-case > .case-meta { margin-bottom: 24px; }
+  .admin-case > #design-challenges { margin-top: 24px; }
+}
 .case-challenge-subheading { font-size: 20px; line-height: 1.4; font-weight: 650; margin: 30px 0 0; }
 .case-challenges .case-detail-grid { margin-top: 16px; }
 .case-challenges .detail-number { font: 500 26px/1 var(--display); }
